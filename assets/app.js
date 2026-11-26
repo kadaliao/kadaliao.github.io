@@ -102,7 +102,7 @@
         .sort((a, b) => new Date(map[b].pushed_at) - new Date(map[a].pushed_at))[0];
       if (newest) {
         const card = $(`.stars[data-repo~="${newest}"]`)?.closest('.card');
-        const label = card ? $('h3', card).textContent.trim() : newest;
+        const label = card ? $('h3', card).textContent.replace(/\s+/g, ' ').trim() : newest;
         const ago = relative(map[newest].pushed_at);
         if (ago) last.textContent = `${label} · ${ago}`;
       }
@@ -186,31 +186,34 @@
   const input = $('#palette-input');
   const listEl = $('#palette-list');
 
+  // 链接去哪：GitHub 仓库写 GitHub，网页游戏写域名
+  const hostOf = (href) => {
+    try {
+      const host = new URL(href, location.href).hostname;
+      return host === 'github.com' ? 'GitHub' : host;
+    } catch { return ''; }
+  };
+
   const buildItems = () => {
     const items = $$('.card').map((card) => {
       const stars = $('.stars', card)?.textContent.trim();
+      const href = card.getAttribute('href') || $('.card-link', card)?.getAttribute('href');
       return {
-        label: $('h3', card).textContent.trim(),
-        meta: [$$('.lang', card).map((n) => n.textContent.trim()).join(' / '), stars && `${stars} ★`, 'GitHub']
+        label: $('h3', card).textContent.replace(/\s+/g, ' ').trim(),
+        meta: [$$('.lang', card).map((n) => n.textContent.trim()).join(' / '), stars && `${stars} ★`, hostOf(href)]
           .filter(Boolean).join(' · '),
-        href: card.getAttribute('href') || $('.card-link', card)?.getAttribute('href'),
+        href,
         external: true,
         desc: $('.card-desc', card)?.textContent.trim() || '',
       };
     });
 
-    // 卡片里的其他链接：开心果的各平台仓库、人生游戏的在线版
-    $$('.plats a').forEach((link) => {
-      const host = link.hostname.replace(/^www\./, '');
-      items.push({
-        label: link.dataset.label || link.textContent.trim(),
-        meta: host === 'github.com' ? 'GitHub' : host,
-        href: link.getAttribute('href'),
-        external: true,
-      });
+    // 卡片里的子链接：开心果的各平台仓库、dsh 插件市场里的各个插件
+    $$('.plats a, .sub-list a').forEach((link) => {
+      items.push({ label: link.dataset.label || link.textContent.trim(), meta: hostOf(link.href), href: link.getAttribute('href'), external: true });
     });
 
-    [['应用', '#apps'], ['插件', '#plugins'], ['最近发布', '#recent'], ['关于', '#about']].forEach(([label, href]) => {
+    [['Agent 工具', '#agents'], ['应用', '#apps'], ['小游戏', '#games'], ['插件', '#plugins'], ['最近发布', '#recent'], ['关于', '#about']].forEach(([label, href]) => {
       items.push({ label, meta: '页面内', href, external: false });
     });
 

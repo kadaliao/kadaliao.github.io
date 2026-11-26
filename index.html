@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kada Liao — Better late than never.</title>
-<meta name="description" content="Kada Liao，开发者，在北京，喜欢做让生活更轻松的工具：Open Super Agent、sessift、开心果（macOS / iOS / Android）、Tizi、SuckMyDisk、Chezmate、QuickEdit、人生游戏，以及 Claude Code、Herdr、DeepSeek Harness 的插件。">
+<meta name="description" content="Kada Liao，开发者，在北京，喜欢做让生活更轻松的工具：Open Super Agent、Open Agent Docs、sessift、Kitfold、岛民 Islander、Notchfax、Exit、QuickEdit、SuckMyDisk、开心果、Tizi，几个浏览器小游戏，以及 Claude Code、Herdr、DeepSeek Harness 的插件。">
 <meta name="author" content="Kada Liao">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070b">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Kada Liao">
 <meta property="og:title" content="Kada Liao — Better late than never.">
-<meta property="og:description" content="喜欢做让生活更轻松的工具：Open Super Agent、sessift、开心果、Tizi、SuckMyDisk、Chezmate、QuickEdit、人生游戏。">
+<meta property="og:description" content="喜欢做让生活更轻松的工具：Open Super Agent、Open Agent Docs、岛民 Islander、Notchfax、Exit、QuickEdit、SuckMyDisk、开心果。">
 <meta property="og:url" content="https://kadaliao.github.io/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"></div>
 
-<a class="skip" href="#apps">跳到应用</a>
+<a class="skip" href="#agents">跳到作品</a>
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="回到顶部">
@@ -42,7 +42,9 @@
     <span class="brand-text">kada</span>
   </a>
   <nav class="nav-links" aria-label="主导航">
+    <a href="#agents">Agent</a>
     <a href="#apps">应用</a>
+    <a href="#games">游戏</a>
     <a href="#plugins">插件</a>
     <a href="#recent">最近</a>
     <a href="#about">关于</a>
@@ -68,8 +70,8 @@
       <p class="body">喜欢做让生活更轻松的工具。从知识管理到交易自动化，乐于尝试各种技术栈，解决真实世界的问题。</p>
 
       <div class="cta">
-        <a class="btn btn-primary" href="#apps">
-          看应用
+        <a class="btn btn-primary" href="#agents">
+          看作品
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </a>
         <a class="btn btn-ghost" href="https://github.com/kadaliao" target="_blank" rel="noopener">GitHub <span class="dim">@kadaliao</span></a>
@@ -78,15 +80,15 @@
       <dl class="hero-facts">
         <div>
           <dt>应用</dt>
-          <dd>8 个 · macOS / iOS / Android / Linux / 网页</dd>
+          <dd>14 个 · Mac / iPhone / Android / 电视 / Linux</dd>
         </div>
         <div>
-          <dt>插件</dt>
-          <dd>Claude Code · Herdr · DeepSeek Harness</dd>
+          <dt>还有</dt>
+          <dd>3 个网页游戏 · 3 个工具的插件</dd>
         </div>
         <div>
           <dt>最近更新</dt>
-          <dd id="last-push" data-repos="open-super-agent sessift kaixinguo kaixinguo-ios kaixinguo-android Tizi suck-my-disk chezmate quickedit lifegame">Open Super Agent</dd>
+          <dd id="last-push" data-repos="open-super-agent open-agent-docs sessift kitfold open-computer-use steer islander notchfax exit quickedit suck-my-disk kaixinguo kaixinguo-ios kaixinguo-android Tizi chezmate cooking-god viral-king lifegame dsh-bots dsh-plugins claude-mods herdr-plugins">Exit</dd>
         </div>
       </dl>
     </div>
@@ -106,28 +108,35 @@
           </button>
           <p class="term-out">常驻 AI 队友 · macOS 桌面 App</p>
 
-          <button class="term-cmd copy-btn" data-copy="brew install --cask kadaliao/tap/quickedit">
-            <span class="prompt">$</span><span class="cmd">brew install --cask kadaliao/tap/quickedit</span>
+          <button class="term-cmd copy-btn" data-copy="brew install --cask kadaliao/tap/islander">
+            <span class="prompt">$</span><span class="cmd">brew install --cask kadaliao/tap/islander</span>
             <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
           </button>
-          <p class="term-out">极快的轻量编辑器 · 顺带装好 qe 命令</p>
+          <p class="term-out">岛民：把菜单栏图标藏进刘海</p>
 
-          <button class="term-cmd copy-btn" data-copy="brew install --cask kadaliao/tap/tizi-desktop">
-            <span class="prompt">$</span><span class="cmd">brew install --cask kadaliao/tap/tizi-desktop</span>
+          <button class="term-cmd copy-btn" data-copy="brew install kadaliao/tap/open-agent-docs">
+            <span class="prompt">$</span><span class="cmd">brew install kadaliao/tap/open-agent-docs</span>
             <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
           </button>
-          <p class="term-out">填好订阅就能用的代理 · 自带终端版</p>
+          <p class="term-out">人和 AI Agent 一起写的文档</p>
 
-          <button class="term-cmd copy-btn" data-copy="brew install kadaliao/tap/sessift">
-            <span class="prompt">$</span><span class="cmd">brew install kadaliao/tap/sessift</span>
-            <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
-          </button>
-          <p class="term-out">跨机器搜索、恢复 AI 编程助手的会话</p>
+          <p class="term-line dim term-gap"># tap 里还有这些，点名字复制安装命令</p>
+          <div class="term-tags">
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/notchfax">notchfax</button>
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/exit">exit</button>
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/quickedit">quickedit</button>
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/kitfold">kitfold</button>
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/suck-my-disk">suck-my-disk</button>
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/kaixinguo">kaixinguo</button>
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/tizi-desktop">tizi-desktop</button>
+            <button class="copy-btn" data-copy="brew install kadaliao/tap/sessift">sessift</button>
+            <button class="copy-btn" data-copy="brew install kadaliao/tap/ocu">ocu</button>
+            <button class="copy-btn" data-copy="brew install kadaliao/tap/tizi">tizi</button>
+          </div>
 
           <p class="term-line dim term-gap"># 其他的在各自仓库的 Releases</p>
           <ul class="term-rel">
-            <li><a href="https://github.com/kadaliao/kaixinguo/releases/latest" target="_blank" rel="noopener">开心果</a><span>macOS · Android</span></li>
-            <li><a href="https://github.com/kadaliao/suck-my-disk/releases/latest" target="_blank" rel="noopener">SuckMyDisk</a><span>macOS 26</span></li>
+            <li><a href="https://github.com/kadaliao/kaixinguo-android/releases/latest" target="_blank" rel="noopener">开心果 Android</a><span>APK · 手机、电视、盒子</span></li>
             <li><a href="https://github.com/kadaliao/chezmate/releases/latest" target="_blank" rel="noopener">Chezmate</a><span>macOS · Apple 芯片</span></li>
           </ul>
         </div>
@@ -135,56 +144,54 @@
     </div>
   </section>
 
-  <!-- ───────────────────────── apps ───────────────────────── -->
-  <section id="apps" class="section">
+  <!-- ───────────────────────── agents ───────────────────────── -->
+  <section id="agents" class="section">
     <div class="section-head reveal">
-      <h2>应用</h2>
-      <p>macOS、iOS、Android、Linux 和浏览器里的独立应用</p>
+      <h2>Agent 工具</h2>
+      <p>给 AI agent 一台电脑、一份文档和一双手，管好它的技能，找回它的会话</p>
     </div>
 
     <div class="bento">
 
-      <a class="card app c-osa reveal" style="--i:0" href="https://github.com/kadaliao/open-super-agent" target="_blank" rel="noopener">
+      <a class="card app w-7 c-osa reveal" style="--i:0" href="https://github.com/kadaliao/open-super-agent" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/osa-macos.webp" width="1200" height="821" alt="" loading="lazy" decoding="async">
         </div>
         <div class="app-body">
           <div class="card-top">
             <h3>Open Super Agent</h3>
-            <span class="card-badges"><span class="lang" data-lang="python">Python</span><span class="stars" data-repo="open-super-agent"></span></span>
+            <span class="card-badges"><span class="lang" data-lang="rust">Rust</span><span class="lang" data-lang="python">Python</span><span class="stars" data-repo="open-super-agent"></span></span>
           </div>
-          <p class="card-desc">可以自己部署的常驻 AI 队友：会聊天，会派活，还有一台能看、能接手的电脑。开源，可替代 Grok Bot，模型自选。</p>
+          <p class="card-desc">可以自己部署的常驻 AI 队友：会聊天，会派活，还有一台能看、能接手的电脑。开源，可替代 Grok Bot，模型自选。服务端是 Rust 写的，桌面 App 下载打开就能用。</p>
           <ul class="chips">
-            <li>macOS 桌面 App</li><li>iPhone（内测）</li><li>Docker 部署</li><li>飞书 / 钉钉 / 企业微信</li><li>MCP</li>
+            <li>macOS 桌面 App</li><li>iPhone（内测）</li><li>Docker 部署</li><li>飞书 / 钉钉 / 企业微信 / Telegram</li><li>事件与定时任务</li><li>和 Bot 一起写文档</li>
           </ul>
           <p class="card-note">brew install --cask kadaliao/tap/open-super-agent</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <div class="card app c-kxg reveal" style="--i:1">
+      <a class="card app w-5 c-oad reveal" style="--i:1" href="https://github.com/kadaliao/open-agent-docs" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
-          <img class="main" src="assets/img/kxg-mac.webp" width="1100" height="709" alt="" loading="lazy" decoding="async">
-          <img class="ph ph-a" src="assets/img/kxg-android.webp" width="360" height="629" alt="" loading="lazy" decoding="async">
-          <img class="ph ph-i" src="assets/img/kxg-iphone.webp" width="360" height="783" alt="" loading="lazy" decoding="async">
+          <img class="main" src="assets/img/oad-page.webp" width="1000" height="625" alt="" loading="lazy" decoding="async">
+          <span class="pill pill-a"><i>林</i>在浏览器里写</span>
+          <span class="pill pill-b"><i class="spark">✦</i>Claude 通过 MCP 读写</span>
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3><a class="card-link" href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener">开心果</a></h3>
-            <span class="card-badges"><span class="lang" data-lang="go">Go</span><span class="lang" data-lang="swift">Swift</span><span class="lang" data-lang="kotlin">Kotlin</span><span class="stars" data-repo="kaixinguo kaixinguo-ios kaixinguo-android"></span></span>
+            <h3>Open Agent Docs</h3>
+            <span class="card-badges"><span class="lang" data-lang="rust">Rust</span><span class="stars" data-repo="open-agent-docs"></span></span>
           </div>
-          <p class="card-desc">红果短剧的极简客户端：无广告、不烧心。三个平台都是原生写的，Mac 版用 Go 直接在 GPU 上画界面，安装包约 8&nbsp;MB。</p>
-          <ul class="plats">
-            <li><a href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener" data-label="开心果 macOS">macOS</a></li>
-            <li><a href="https://github.com/kadaliao/kaixinguo-ios" target="_blank" rel="noopener" data-label="开心果 iOS">iPhone / iPad</a></li>
-            <li><a href="https://github.com/kadaliao/kaixinguo-android" target="_blank" rel="noopener" data-label="开心果 Android">Android</a></li>
+          <p class="card-desc">人和 AI Agent 一起写的文档，可以看成开源、为 Agent 而生的 Notion。你在浏览器里写，Claude Code、Codex 通过 MCP 按块读写，评论里 @ 它就来改。</p>
+          <ul class="chips">
+            <li>按块改、自动合并</li><li>评论 @ Agent</li><li>版本历史</li><li>数据库视图</li><li>4 种语言 SDK</li>
           </ul>
-          <p class="card-note">观看记录和收藏只存在本机 · 华为手机也能装</p>
+          <p class="card-note">brew install kadaliao/tap/open-agent-docs</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
-      </div>
+      </a>
 
-      <a class="card app c-sessift reveal" style="--i:2" href="https://github.com/kadaliao/sessift" target="_blank" rel="noopener">
+      <a class="card app w-5 c-sessift reveal" style="--i:2" href="https://github.com/kadaliao/sessift" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/sessift-search.webp" width="1000" height="636" alt="" loading="lazy" decoding="async">
         </div>
@@ -202,7 +209,155 @@
         </div>
       </a>
 
-      <a class="card app c-smd reveal" style="--i:3" href="https://github.com/kadaliao/suck-my-disk" target="_blank" rel="noopener">
+      <a class="card app w-7 c-kitfold reveal" style="--i:3" href="https://github.com/kadaliao/kitfold" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/kitfold-matrix.webp" width="1200" height="727" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>Kitfold</h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="kitfold"></span></span>
+          </div>
+          <p class="card-desc">看清每个 coding agent 实际加载了哪些 Skills 和指令文件（CLAUDE.md、AGENTS.md……），在一张「技能 × Agent」表里按 agent、按项目开关。每次改动先给你看 diff，改错了能撤销。</p>
+          <ul class="chips">
+            <li>认得 76 个 Agent</li><li>实际生效视图</li><li>技能 × Agent 矩阵</li><li>Profiles</li><li>kitfold 命令行</li><li>中文 / English</li>
+          </ul>
+          <p class="card-note">brew install --cask kadaliao/tap/kitfold · macOS 15+</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-6 c-ocu reveal" style="--i:4" href="https://github.com/kadaliao/open-computer-use" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <div class="mock-win">
+            <div class="mock-bar">
+              <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+              <span class="mock-title">ocu · 文本编辑</span>
+            </div>
+            <div class="ax-body">
+              <p class="ax-line dim">app: 文本编辑 | window: 未命名</p>
+              <p class="ax-line"><b>e112</b> CheckBox "粗体" <i>[checked]</i></p>
+              <p class="ax-line"><b>e107</b> PopUpButton "字样" = "Helvetica"</p>
+              <p class="ax-line"><b>e131</b> TextArea "hello"</p>
+              <p class="ax-sep">按下 e112 之后，回复里只有变了的那一行</p>
+              <p class="ax-line changed"><b>e112</b> CheckBox "粗体"</p>
+            </div>
+          </div>
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>open-computer-use</h3>
+            <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="open-computer-use"></span></span>
+          </div>
+          <p class="card-desc">让 AI agent 用文字看见、操作 Mac 应用：把辅助功能树变成几行带 ref 的文字，模型按 ref 点，不用猜像素，截图只作兜底。同样四个任务，时间是 agent-desktop 的一半，输入 token 是它的八分之一。</p>
+          <ul class="chips">
+            <li>MCP 服务</li><li>回复只报变化</li><li>批量操作</li><li>截图兜底</li><li>动作缓存重放</li>
+          </ul>
+          <p class="card-note">brew install kadaliao/tap/ocu · Apple 芯片</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-6 c-steer reveal" style="--i:5" href="https://github.com/kadaliao/steer" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <div class="st-phone">
+            <p class="st-head"><b>mac-mini</b> · ~/site<i>Claude</i></p>
+            <p class="st-me">把首页的新产品都加上</p>
+            <p class="st-step">▸ 读了 4 个文件，改了 index.html</p>
+            <p class="st-ask">Claude 想运行 <code>git push</code></p>
+            <p class="st-btns"><span class="ok">允许</span><span>拒绝</span></p>
+          </div>
+          <div class="st-term">
+            <p><span class="prompt">$</span> steer -c</p>
+            <p class="dim">手机发的消息、Claude 的回复，</p>
+            <p class="dim">两边同时出现</p>
+          </div>
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>Steer</h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="steer"></span></span>
+          </div>
+          <p class="card-desc">在 iPhone 上用 Claude Code 和 Codex 写代码。App 通过 SSH 登录你自己的电脑，界面和官方 App 一样：回复逐字流出，授权是拇指够得着的大按钮。没有终端，没有中继。</p>
+          <ul class="chips">
+            <li>SSH 直连</li><li>Claude Code</li><li>Codex</li><li>和电脑终端同步</li><li>多台电脑</li><li>推送通知</li>
+          </ul>
+          <p class="card-note">iOS 18 · TestFlight 内测中</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ───────────────────────── apps ───────────────────────── -->
+  <section id="apps" class="section">
+    <div class="section-head reveal">
+      <h2>应用</h2>
+      <p>Mac 上的小工具，和几个跨平台的应用</p>
+    </div>
+
+    <div class="bento">
+
+      <a class="card app w-7 c-isl reveal" style="--i:0" href="https://github.com/kadaliao/islander" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/islander-island.webp" width="880" height="385" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>岛民 <span class="h3-en">Islander</span></h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="islander"></span></span>
+          </div>
+          <p class="card-desc">把菜单栏图标藏进刘海：鼠标移到刘海上，它们就出现在灵动岛里，点一下，菜单在下面打开。没有刘海的 Mac 也有一个虚拟的。</p>
+          <ul class="chips">
+            <li>拖拽整理菜单栏</li><li>永远隐藏（按 ⌥ 显示）</li><li>跟随深浅色</li><li>自动更新</li><li>macOS 14+</li>
+          </ul>
+          <p class="card-note">brew install --cask kadaliao/tap/islander</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <div class="card app w-5 c-kxg reveal" style="--i:1">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/kxg-mac.webp" width="1100" height="709" alt="" loading="lazy" decoding="async">
+          <img class="ph ph-a" src="assets/img/kxg-android.webp" width="360" height="629" alt="" loading="lazy" decoding="async">
+          <img class="ph ph-i" src="assets/img/kxg-iphone.webp" width="360" height="783" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3><a class="card-link" href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener">开心果</a></h3>
+            <span class="card-badges"><span class="lang" data-lang="go">Go</span><span class="lang" data-lang="swift">Swift</span><span class="lang" data-lang="kotlin">Kotlin</span><span class="stars" data-repo="kaixinguo kaixinguo-ios kaixinguo-android"></span></span>
+          </div>
+          <p class="card-desc">红果短剧的极简客户端：无广告、不烧心。Mac、iPhone、Android 都是原生写的，现在 Apple TV 和安卓电视上也能看，手机还能投屏到电视。</p>
+          <ul class="plats">
+            <li><a href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener" data-label="开心果 macOS">macOS</a></li>
+            <li><a href="https://github.com/kadaliao/kaixinguo-ios" target="_blank" rel="noopener" data-label="开心果 iOS">iPhone / iPad / Apple TV</a></li>
+            <li><a href="https://github.com/kadaliao/kaixinguo-android" target="_blank" rel="noopener" data-label="开心果 Android">Android / 电视</a></li>
+          </ul>
+          <p class="card-note">弹幕 · AirPlay / DLNA 投屏 · 观看记录只存在本机</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </div>
+
+      <a class="card app w-5 c-nfax reveal" style="--i:2" href="https://github.com/kadaliao/notchfax" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/notchfax-receipt.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>Notchfax</h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="notchfax"></span></span>
+          </div>
+          <p class="card-desc">住在刘海里的小打印机：纸从屏幕顶部正中吐出来，可以抓着晃、横着撕、拖出去存成图片。印那年今日的照片和大头贴，给陌生人发匿名传真，把终端输出印成小票。</p>
+          <ul class="chips">
+            <li>那年今日</li><li>大头贴</li><li>匿名传真</li><li>notchfax print</li><li>今日 AI 花费</li>
+          </ul>
+          <p class="card-note">brew install --cask kadaliao/tap/notchfax</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-7 c-smd reveal" style="--i:3" href="https://github.com/kadaliao/suck-my-disk" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/smd-overview.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
         </div>
@@ -211,16 +366,52 @@
             <h3>SuckMyDisk</h3>
             <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="suck-my-disk"></span></span>
           </div>
-          <p class="card-desc">给 macOS 26 的磁盘空间工具。认得出项目、渲染帧、开发缓存和本地模型，告诉你哪些能放心删、删了实际能腾出多少、怎么找回来。</p>
+          <p class="card-desc">给 macOS 26 的磁盘空间工具。认得出项目、渲染帧、开发缓存、本地模型、大文件和浏览器数据，告诉你哪些能放心删、删了实际能腾出多少、怎么找回来；也能卸载应用，或者只清它的缓存。</p>
           <ul class="chips">
-            <li>只在本地</li><li>实时索引</li><li>smd 命令行</li><li>中文 / English</li>
+            <li>只在本地</li><li>实时索引</li><li>卸载应用</li><li>每天的变化</li><li>smd 命令行</li><li>中文 / English</li>
           </ul>
-          <p class="card-note">APFS 克隆和硬链接只算一次 · iCloud、.git 永远不碰</p>
+          <p class="card-note">brew install --cask kadaliao/tap/suck-my-disk · iCloud、.git 永远不碰</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <a class="card app c-tizi reveal" style="--i:4" href="https://github.com/kadaliao/Tizi" target="_blank" rel="noopener">
+      <a class="card app w-6 c-qe reveal" style="--i:4" href="https://github.com/kadaliao/quickedit" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/qe-markdown.webp" width="1200" height="875" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>QuickEdit</h3>
+            <span class="card-badges"><span class="lang" data-lang="go">Go</span><span class="stars" data-repo="quickedit"></span></span>
+          </div>
+          <p class="card-desc">极致快速的轻量编辑器：看代码、改配置、读 Markdown、翻日志，打开就用，用完就走。原生 GPU 绘制，应用 12&nbsp;MB；打开 10.8 万行的 Go 文件，冷启动 0.5 秒，开着窗口时 68 毫秒。</p>
+          <ul class="chips">
+            <li>Markdown 并排预览</li><li>标签页</li><li>文件树</li><li>打印 / 导出 PDF</li><li>qe 命令行</li><li>Apple 芯片</li>
+          </ul>
+          <p class="card-note">brew install --cask kadaliao/tap/quickedit</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-6 c-exit reveal" style="--i:5" href="https://github.com/kadaliao/exit" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/exit-effects.webp" width="890" height="374" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>Exit</h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="exit"></span></span>
+          </div>
+          <p class="card-desc">给每个窗口一个体面的退场：窗口关闭、打开、最小化时，在原地播放 GPU 动画，碎裂、燃烧、融化、被黑洞吸走。特效就是 .metal 文件，也可以说一句话让 Claude 写。</p>
+          <ul class="chips">
+            <li>14 个内置特效</li><li>从真实的最后一帧开始</li><li>保存即热重载</li><li>按 App 排除</li><li>菜单栏 App</li>
+          </ul>
+          <p class="card-note">brew install --cask kadaliao/tap/exit</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-6 c-tizi reveal" style="--i:6" href="https://github.com/kadaliao/Tizi" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/tizi-config.webp" width="1100" height="758" alt="" loading="lazy" decoding="async">
           <img class="side" src="assets/img/tizi-setup.webp" width="460" height="664" alt="" loading="lazy" decoding="async">
@@ -234,17 +425,17 @@
           <ul class="chips">
             <li>macOS 桌面版</li><li>终端版</li><li>Ubuntu</li><li>内网 OpenVPN</li><li>Tailscale</li><li>Claude 线路保护</li>
           </ul>
-          <p class="card-note">brew install --cask kadaliao/tap/tizi-desktop</p>
+          <p class="card-note">brew install --cask kadaliao/tap/tizi-desktop · 终端版 brew install kadaliao/tap/tizi</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <a class="card app c-chez reveal" style="--i:5" href="https://github.com/kadaliao/chezmate" target="_blank" rel="noopener">
+      <a class="card app w-6 c-chez reveal" style="--i:7" href="https://github.com/kadaliao/chezmate" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
-          <div class="cz-win">
-            <div class="cz-bar">
+          <div class="mock-win">
+            <div class="mock-bar">
               <span class="tl"></span><span class="tl"></span><span class="tl"></span>
-              <span class="cz-title">概览</span>
+              <span class="mock-title">概览</span>
               <span class="cz-sync">同步</span>
             </div>
             <div class="cz-body">
@@ -272,41 +463,71 @@
         </div>
       </a>
 
-      <a class="card app c-qe reveal" style="--i:6" href="https://github.com/kadaliao/quickedit" target="_blank" rel="noopener">
+    </div>
+  </section>
+
+  <!-- ───────────────────────── games ───────────────────────── -->
+  <section id="games" class="section">
+    <div class="section-head reveal">
+      <h2>小游戏</h2>
+      <p>浏览器里直接玩，电脑和手机都行</p>
+    </div>
+
+    <div class="bento">
+
+      <a class="card app w-4 c-game c-cook reveal" style="--i:0" href="https://cooking-god.vercel.app" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
-          <img class="main" src="assets/img/qe-markdown.webp" width="1200" height="875" alt="" loading="lazy" decoding="async">
+          <img class="main" src="assets/img/cooking-god.webp" width="1000" height="625" alt="" loading="lazy" decoding="async">
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3>QuickEdit</h3>
-            <span class="card-badges"><span class="lang" data-lang="go">Go</span><span class="stars" data-repo="quickedit"></span></span>
+            <h3>料理之神</h3>
+            <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="cooking-god"></span></span>
           </div>
-          <p class="card-desc">极致快速的轻量编辑器：看代码、改配置、读 Markdown、翻日志，打开就用，用完就走。原生 GPU 绘制，应用 12&nbsp;MB；打开 10.8 万行的 Go 文件，冷启动 0.5 秒，开着窗口时 68 毫秒。</p>
+          <p class="card-desc">挑食材、排好下锅顺序、让厨具连锁乘算，把一盘家常小炒炒到几百万分。Roguelike 卡牌构筑，9 关 3 个 Boss，打完还有无尽模式。</p>
           <ul class="chips">
-            <li>Markdown 并排预览</li><li>30 多种语言高亮</li><li>标签页</li><li>qe 命令行</li>
+            <li>30 种食材</li><li>23 件厨具</li><li>进度存在本地</li>
           </ul>
-          <p class="card-note">brew install --cask kadaliao/tap/quickedit</p>
+          <p class="card-note">cooking-god.vercel.app</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <div class="card app c-lg reveal" style="--i:7">
+      <a class="card app w-4 c-game c-viral reveal" style="--i:1" href="https://viral-king.vercel.app" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/viral-king.webp" width="1000" height="625" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>流量之王</h3>
+            <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="viral-king"></span></span>
+          </div>
+          <p class="card-desc">像素风短视频博主模拟器：拼内容卡发视频，靠流量神器连乘倍率，把播放量从几百滚到万亿。像素画和 8-bit 音乐全是代码生成的。</p>
+          <ul class="chips">
+            <li>22 种视频类型</li><li>28 个流量神器</li><li>种子可复现</li>
+          </ul>
+          <p class="card-note">viral-king.vercel.app</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-4 c-game c-life reveal" style="--i:2" href="https://lifegame-roan.vercel.app" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/lifegame-river.webp" width="1200" height="685" alt="" loading="lazy" decoding="async">
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3><a class="card-link" href="https://github.com/kadaliao/lifegame" target="_blank" rel="noopener">人生游戏</a></h3>
+            <h3>人生游戏</h3>
             <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="lifegame"></span></span>
           </div>
-          <p class="card-desc">每个人都有真正智能的人生模拟：几百个 bot 生活在映射真实历史的当代中国（1980–2060），读书、高考、择业、婚育、下岗、老去。规则引擎跑日常，大模型只在人生节点按各人的性格和处境做抉择，并留下一句内心独白。</p>
-          <ul class="plats">
-            <li><a href="https://lifegame-roan.vercel.app/" target="_blank" rel="noopener" data-label="人生游戏 在线玩">在浏览器里玩</a></li>
+          <p class="card-desc">几百个 bot 活在一个照着 1980–2060 年真实历史走的世界里，大模型在高考、下岗、买房这些人生节点替每个人做抉择。你可以接管任何人的人生，或者从一个选择分叉出平行人生。</p>
+          <ul class="chips">
+            <li>长河 / 众生相</li><li>分叉平行人生</li><li>不填密钥也能玩</li>
           </ul>
-          <p class="card-note">可以接管任何一个人，或在任何一次抉择上分叉出平行人生 · 不填密钥也能玩</p>
+          <p class="card-note">lifegame-roan.vercel.app</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
-      </div>
+      </a>
 
     </div>
   </section>
@@ -320,58 +541,81 @@
 
     <div class="bento">
 
-      <a class="card c-plugin reveal" style="--i:0" href="https://github.com/kadaliao/claude-mods" target="_blank" rel="noopener">
+      <a class="card app w-7 c-bots reveal" style="--i:0" href="https://github.com/kadaliao/dsh-bots" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/dsh-bots-teams.webp" width="1200" height="834" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>Bots</h3>
+            <span class="card-badges"><span class="lang" data-lang="javascript">JavaScript</span><span class="stars" data-repo="dsh-bots"></span></span>
+          </div>
+          <p class="card-desc">DeepSeek Harness 里的 Grok 式 bot 团队：一键雇一支现成团队（一人公司、研发小队、内容工作室、研究台），每个 bot 有自己的人设、模型、技能和记忆，调度员拆活分派，看板跟进每件事。</p>
+          <ul class="chips">
+            <li>一键雇用团队</li><li>调度员分派</li><li>看板与项目</li><li>飞书 / Telegram / Slack / Discord</li>
+          </ul>
+          <p class="card-note">@kadaliao/dsh-bots · 从 dsh-plugins 插件市场装</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <div class="card w-5 c-plugin c-dsh reveal" style="--i:1">
+        <div class="card-top">
+          <h3><a class="card-link" href="https://github.com/kadaliao/dsh-plugins" target="_blank" rel="noopener">dsh-plugins</a></h3>
+          <span class="card-badges"><span class="lang" data-lang="javascript">JavaScript</span><span class="stars" data-repo="dsh-plugins"></span></span>
+        </div>
+        <p class="card-desc">DeepSeek Harness 的插件市场。每个插件有自己的仓库，在 Harness 里加上这个市场，就能一个个装。</p>
+        <ul class="sub-list">
+          <li><a href="https://github.com/kadaliao/dsh-images" target="_blank" rel="noopener" data-label="dsh-images"><b>Images</b><span>对话里出图，画过的都收进图库</span></a></li>
+          <li><a href="https://github.com/kadaliao/dsh-atlas" target="_blank" rel="noopener" data-label="dsh-atlas 足迹"><b>足迹</b><span>照片图库放到一颗能放大到街道的地球上</span></a></li>
+          <li><a href="https://github.com/kadaliao/dsh-archify" target="_blank" rel="noopener" data-label="dsh-archify"><b>Archify</b><span>对话里出能交互的图解，从代码画架构</span></a></li>
+          <li><a href="https://github.com/kadaliao/dsh-prompt-en" target="_blank" rel="noopener" data-label="dsh-prompt-en"><b>Prompt EN</b><span>每句 prompt 下面垫一行英文，教过的进生词本</span></a></li>
+        </ul>
+        <button class="mk-cmd copy-btn" data-copy="https://raw.githubusercontent.com/kadaliao/dsh-plugins/main/marketplace.json">
+          <span class="mk-label">在 Discover → Sources 里加上这个市场</span>
+          <span class="mk-url">…/kadaliao/dsh-plugins/main/marketplace.json</span>
+          <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
+        </button>
+        <p class="card-note">需要 DeepSeek Harness 0.2 · 也能直接贴包名 @kadaliao/dsh-*</p>
+        <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+      </div>
+
+      <a class="card w-6 c-plugin reveal" style="--i:2" href="https://github.com/kadaliao/claude-mods" target="_blank" rel="noopener">
         <div class="card-top">
           <h3>claude-mods</h3>
           <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="claude-mods"></span></span>
         </div>
-        <p class="card-desc">用 function hook 改掉 Claude Code 自己的界面和行为，每个 mod 单独安装。</p>
+        <p class="card-desc">用 function hook 改掉 Claude Code 自己的界面和行为，每个 mod 单独安装。新来的 peek 把 Claude 看过的图画在对话里，open-file 点一下回复里的路径就在旁边打开。</p>
         <div class="card-visual v-statusline" aria-hidden="true">
           <p class="sl-row"><span>opus</span><span>~/work</span><span>main</span><span class="ok">ctx 41%</span></p>
           <p class="sl-row dim"><span>in 12.4k</span><span>out 3.1k</span><span>cache 87%</span><span class="ok">42 tok/s</span><span>TTFT 0.6s</span></p>
         </div>
         <ul class="chips">
-          <li>statusline</li><li>peek</li><li>prompt-en</li><li>danmaku</li><li>ambience</li>
+          <li>statusline</li><li>prompt-en</li><li>danmaku</li><li>ambience</li><li>peek</li><li>open-file</li>
         </ul>
         <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
       </a>
 
-      <a class="card c-plugin reveal" style="--i:1" href="https://github.com/kadaliao/herdr-plugins" target="_blank" rel="noopener">
+      <a class="card w-6 c-plugin reveal" style="--i:3" href="https://github.com/kadaliao/herdr-plugins" target="_blank" rel="noopener">
         <div class="card-top">
           <h3>herdr-plugins</h3>
           <span class="card-badges"><span class="lang" data-lang="python">Python</span><span class="stars" data-repo="herdr-plugins"></span></span>
         </div>
-        <p class="card-desc">Herdr 的侧边栏和标签栏插件：给工作区和 agent 编号，快捷键有了看得见的目标；还有状态栏和 yazi 文件管理器。</p>
+        <p class="card-desc">Herdr 的侧边栏和标签栏插件：给工作区和 agent 编号，快捷键有了看得见的目标；auto-name 隔几分钟按当前的活给它们起名，你自己起的名字不动；还有状态栏和 yazi 文件管理器。</p>
         <div class="card-visual v-side" aria-hidden="true">
           <p><b>1</b> workspace <span class="dim">api</span></p>
           <p><b>2</b> workspace <span class="dim">site</span></p>
           <p><b>1</b> agent <span class="dim">claude</span></p>
         </div>
         <ul class="chips">
-          <li>space-index</li><li>agent-index</li><li>status-bar</li><li>yazi</li>
-        </ul>
-        <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
-      </a>
-
-      <a class="card c-plugin reveal" style="--i:2" href="https://github.com/kadaliao/dsh-plugins" target="_blank" rel="noopener">
-        <div class="card-top">
-          <h3>dsh-plugins</h3>
-          <span class="card-badges"><span class="lang" data-lang="javascript">JavaScript</span><span class="stars" data-repo="dsh-plugins"></span></span>
-        </div>
-        <p class="card-desc">DeepSeek Harness 的插件集：每句 prompt 下面垫一行英文，教过的东西进生词本。</p>
-        <div class="card-visual v-prompt" aria-hidden="true">
-          <p>帮我把这个函数改成惰性求值</p>
-          <p class="dim">Make this function lazily evaluated, or: defer until first use</p>
-        </div>
-        <ul class="chips">
-          <li>prompt-en</li><li>/vocab</li><li>插件市场</li>
+          <li>space-index</li><li>agent-index</li><li>auto-name</li><li>status-bar</li><li>yazi</li>
         </ul>
         <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
       </a>
 
     </div>
 
-    <p class="more reveal">其他仓库（agent 工具、macOS 小应用、教程工程、浏览器小游戏）<a href="https://github.com/kadaliao?tab=repositories" target="_blank" rel="noopener">在 GitHub 上看全部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></a></p>
+    <p class="more reveal">其他仓库（教程工程、ESP32 桌面小屏、更多浏览器小游戏）<a href="https://github.com/kadaliao?tab=repositories" target="_blank" rel="noopener">在 GitHub 上看全部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></a></p>
   </section>
 
   <!-- ───────────────────────── recent ───────────────────────── -->
@@ -382,39 +626,63 @@
     </div>
     <ol class="now-list">
       <li class="reveal" style="--i:0">
-        <a href="https://github.com/kadaliao/open-super-agent/releases" target="_blank" rel="noopener">
-          <span class="now-tag">Open Super Agent</span>
-          <span class="now-text"><span>Bot 能直接操作你的 Mac；新增「事件」，网页变了、来了邮件、价格到线时自动处理一次；还能在沙箱里跑代码。</span><span class="now-meta">v0.8.0 → v0.17.0 · 11 月 8–9 日</span></span>
+        <a href="https://github.com/kadaliao/exit/releases/tag/v0.1.0" target="_blank" rel="noopener">
+          <span class="now-tag">Exit</span>
+          <span class="now-text"><span>第一版：窗口关闭、打开、最小化时在原地播放 GPU 动画，内置 14 个特效；说一句话，Claude 就能写一个新的。</span><span class="now-meta">v0.1.0 · 11 月 26 日</span></span>
         </a>
       </li>
       <li class="reveal" style="--i:1">
-        <a href="https://github.com/kadaliao/quickedit/releases/tag/v0.2.1" target="_blank" rel="noopener">
-          <span class="now-tag">QuickEdit</span>
-          <span class="now-text"><span>第一个版本：打开 10.8 万行的 Go 文件，冷启动 0.5 秒；0.2 加了标签页，大文件多核并行读入。</span><span class="now-meta">0.1.0 → 0.2.1 · 11 月 8–9 日</span></span>
+        <a href="https://github.com/kadaliao/kaixinguo-android/releases/tag/v0.8.0" target="_blank" rel="noopener">
+          <span class="now-tag">开心果</span>
+          <span class="now-text"><span>能在电视上看了：iOS 版带上了 Apple TV，Android 同一个 APK 装到电视和盒子上；手机能投屏（AirPlay / DLNA），三个平台都有弹幕。</span><span class="now-meta">iOS 0.9.2 · Android 0.8.0 · Mac 0.7.2 · 11 月 17–25 日</span></span>
         </a>
       </li>
       <li class="reveal" style="--i:2">
-        <a href="https://github.com/kadaliao/suck-my-disk/releases/tag/v0.5.4" target="_blank" rel="noopener">
-          <span class="now-tag">SuckMyDisk</span>
-          <span class="now-text"><span>新增「应用」：连同 Library 里的数据一起卸载，或只清缓存；App 能自己更新，也能用 Homebrew 装了。</span><span class="now-meta">0.5.0 → 0.5.4 · 11 月 8–9 日</span></span>
+        <a href="https://github.com/kadaliao/islander/releases/tag/v0.2.11" target="_blank" rel="noopener">
+          <span class="now-tag">岛民</span>
+          <span class="now-text"><span>在岛上右键点图标和在菜单栏里一样了，QQ 这类 App 的右键菜单直接在岛上弹出；CC Switch 这类 Tauri 应用也点得开。</span><span class="now-meta">0.2.10 – 0.2.11 · 11 月 25 日</span></span>
         </a>
       </li>
       <li class="reveal" style="--i:3">
-        <a href="https://github.com/kadaliao/claude-mods/releases/tag/peek-v0.2.1" target="_blank" rel="noopener">
-          <span class="now-tag">claude-mods</span>
-          <span class="now-text"><span>新 mod peek：Claude 看过的图片直接画在对话里，ctrl+o 看大图，不调用模型。</span><span class="now-meta">peek 0.2.1 · 11 月 8 日</span></span>
+        <a href="https://github.com/kadaliao/notchfax/releases/tag/v0.4.0" target="_blank" rel="noopener">
+          <span class="now-tag">Notchfax</span>
+          <span class="now-text"><span>每天到点从刘海里打一张「今日 AI 花费」小票；照片也能和小票一样拽下来扔掉。</span><span class="now-meta">0.4.0 · 11 月 25 日</span></span>
         </a>
       </li>
       <li class="reveal" style="--i:4">
-        <a href="https://github.com/kadaliao/sessift/releases/tag/v0.3.3" target="_blank" rel="noopener">
-          <span class="now-tag">sessift</span>
-          <span class="now-text"><span>恢复远端 Mac 上的 Claude 会话不再要求 /login：钥匙串锁着时说明原因，输一次密码解锁。</span><span class="now-meta">v0.3.3 · 11 月 8 日</span></span>
+        <a href="https://github.com/kadaliao/dsh-bots" target="_blank" rel="noopener">
+          <span class="now-tag">Bots</span>
+          <span class="now-text"><span>一键雇一支 bot 团队：调度员拆活分派，看板跟进每件事，在飞书、Telegram 里也能派活。</span><span class="now-meta">0.17.6 · npm · 11 月 25 日</span></span>
         </a>
       </li>
       <li class="reveal" style="--i:5">
-        <a href="https://github.com/kadaliao/Tizi/releases/tag/v1.2.0" target="_blank" rel="noopener">
-          <span class="now-tag">Tizi</span>
-          <span class="now-text"><span>节点可以测速了；「自动选择」不再卡在坏节点上，诊断也能看出网页打不开。</span><span class="now-meta">v1.2.0 · 11 月 8 日</span></span>
+        <a href="https://github.com/kadaliao/open-super-agent/releases/tag/v0.27.0" target="_blank" rel="noopener">
+          <span class="now-tag">Open Super Agent</span>
+          <span class="now-text"><span>服务换成 Rust，桌面 App 不再带 Python；文档换成 Open Agent Docs，选中一段 @ 某个 Bot，它就来改。</span><span class="now-meta">v0.25 – v0.27 · 11 月 20–23 日</span></span>
+        </a>
+      </li>
+      <li class="reveal" style="--i:6">
+        <a href="https://github.com/kadaliao/suck-my-disk/releases/tag/v0.10.0" target="_blank" rel="noopener">
+          <span class="now-tag">SuckMyDisk</span>
+          <span class="now-text"><span>能卸载应用或只清它的缓存，新增大文件和浏览器隐私清理；清理前把勾选的东西列出来再确认，Homebrew 一行装好。</span><span class="now-meta">0.5 – 0.10 · 11 月 8–23 日</span></span>
+        </a>
+      </li>
+      <li class="reveal" style="--i:7">
+        <a href="https://github.com/kadaliao/open-agent-docs/releases" target="_blank" rel="noopener">
+          <span class="now-tag">Open Agent Docs</span>
+          <span class="now-text"><span>第一个正式版：Rust 写的单个程序，网页打包在里面；Python、Go、Rust、JS/TS 四种语言的 SDK，编辑器能嵌进别的网页。</span><span class="now-meta">v0.1 – v0.4 · 11 月 20–23 日</span></span>
+        </a>
+      </li>
+      <li class="reveal" style="--i:8">
+        <a href="https://github.com/kadaliao/viral-king/releases/tag/v1.0.0" target="_blank" rel="noopener">
+          <span class="now-tag">流量之王</span>
+          <span class="now-text"><span>第一个正式版：9 关、22 种视频类型、28 个流量神器，自动存档，同一个种子整局可以复现。</span><span class="now-meta">v1.0.0 · 11 月 22 日</span></span>
+        </a>
+      </li>
+      <li class="reveal" style="--i:9">
+        <a href="https://github.com/kadaliao/quickedit/releases/tag/v0.6.0" target="_blank" rel="noopener">
+          <span class="now-tag">QuickEdit</span>
+          <span class="now-text"><span>⌘P 打印、导出 PDF：代码带行号和高亮，Markdown 按预览的样式排版，PDF 里的中文能复制和搜索。</span><span class="now-meta">0.6.0 · 11 月 19 日</span></span>
         </a>
       </li>
     </ol>
@@ -469,7 +737,7 @@
 <div class="palette" id="palette" hidden>
   <div class="palette-backdrop" data-close></div>
   <div class="palette-box" role="dialog" aria-modal="true" aria-label="命令面板">
-    <input id="palette-input" type="text" placeholder="搜索应用、插件、跳转…" autocomplete="off" spellcheck="false" aria-controls="palette-list">
+    <input id="palette-input" type="text" placeholder="搜索应用、游戏、插件、跳转…" autocomplete="off" spellcheck="false" aria-controls="palette-list">
     <ul id="palette-list" role="listbox"></ul>
     <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开 <kbd>esc</kbd> 关闭</p>
   </div>
