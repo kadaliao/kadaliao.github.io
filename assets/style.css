@@ -536,7 +536,8 @@ h1 {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 13px;
 }
-/* 每张卡占几栏（12 栏）：w-7 + w-5、w-6 + w-6、w-4 × 3 拼成一行 */
+/* 每张卡占几栏（12 栏）：w-7 + w-5、w-6 + w-6、w-4 × 3 拼成一行，w-12 独占一行 */
+.w-12 { grid-column: 1 / -1; }
 .w-7 { grid-column: span 7; }
 .w-6 { grid-column: span 6; }
 .w-5 { grid-column: span 5; }
@@ -681,6 +682,22 @@ h1 {
 }
 .app .card-badges { flex-wrap: wrap; justify-content: flex-end; }
 .app .card-top h3 { flex: none; }
+
+/* 独占一行的卡（wide）：左边画面，右边文字；手机上再竖过来 */
+.card.app.wide { flex-direction: row; }
+.wide .shot {
+  flex: 0 0 52%;
+  height: auto;
+  min-height: var(--shot-h);
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+.wide .shot::after { display: none; }
+.wide .app-body { justify-content: center; padding: 20px 24px; }
+.wide .card-desc { max-width: 52ch; }
+.wide .chips { margin-top: 4px; }
+.wide .card-note { margin-top: 6px; }
+.app.wide .card-arrow { top: 16px; }
 .app .card-arrow { top: calc(var(--shot-h) + 16px); }
 
 .shot {
@@ -726,7 +743,6 @@ h1 {
 .c-oad .shot     { --tint: rgba(255, 140, 90, .26); }
 .c-kitfold .shot { --tint: rgba(150, 110, 255, .32); }
 .c-ocu .shot     { --tint: rgba(46, 230, 214, .22); }
-.c-steer .shot   { --tint: rgba(110, 100, 255, .32); }
 .c-isl .shot     { --tint: rgba(90, 140, 255, .28); }
 .c-kxg .shot     { --tint: rgba(150, 210, 100, .28); }
 .c-nfax .shot    { --tint: rgba(255, 170, 90, .22); }
@@ -753,8 +769,8 @@ h1 {
 /* Exit：六个特效的中间帧拼成两排，格子之间透明 */
 .c-exit .shot .main { top: 20px; left: 4%; width: 92%; border-radius: 0; }
 
-/* 游戏截图矮一点 */
-.card.c-game { --shot-h: 212px; }
+/* 三张一排的卡（w-4）截图矮一点 */
+.card.app.w-4 { --shot-h: 212px; }
 .c-game .shot .main { top: 16px; }
 
 /* Open Agent Docs：截图上浮两枚标签，说明谁在写 */
@@ -857,84 +873,6 @@ h1 {
   background: rgba(46, 230, 214, .1);
 }
 
-/* Steer：一部手机，加一个同步的终端 */
-.st-phone {
-  position: absolute;
-  top: 22px;
-  left: 8%;
-  width: min(250px, 52%);
-  padding: 12px 12px 40px;
-  border: 1px solid var(--line-2);
-  border-radius: 26px;
-  background: linear-gradient(180deg, #16172a, #0f1019);
-  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .85);
-  font-size: 11.4px;
-  line-height: 1.45;
-  transition: transform .7s var(--ease);
-}
-.st-head {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 2px 8px;
-  border-bottom: 1px solid var(--line);
-  font-size: 10.4px;
-  color: var(--ink-3);
-}
-.st-head b { font-weight: 600; color: var(--ink-2); }
-.st-head i {
-  margin-left: auto;
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-style: normal;
-  color: #ffb08f;
-  background: rgba(226, 103, 63, .16);
-}
-.st-me {
-  width: fit-content;
-  max-width: 88%;
-  margin: 10px 0 0 auto;
-  padding: 6px 10px;
-  border-radius: 14px 14px 4px 14px;
-  color: #fff;
-  background: #5b54e8;
-}
-.st-step { margin-top: 9px; font-family: var(--mono); font-size: 10.4px; color: var(--ink-3); }
-.st-ask { margin-top: 9px; color: var(--ink); }
-.st-ask code { font-size: 10.6px; color: var(--cyan); }
-.st-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-.st-btns span {
-  padding: 7px 0;
-  border-radius: 10px;
-  text-align: center;
-  font-weight: 600;
-  color: var(--ink-2);
-  background: rgba(255, 255, 255, .08);
-}
-.st-btns .ok { color: #fff; background: #5b54e8; }
-.st-term {
-  position: absolute;
-  top: 72px;
-  right: 6%;
-  width: min(210px, 36%);
-  padding: 10px 12px;
-  border: 1px solid var(--line-2);
-  border-radius: 11px;
-  background: rgba(9, 10, 15, .92);
-  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .85);
-  font-family: var(--mono);
-  font-size: 10.8px;
-  line-height: 1.6;
-  color: var(--ink);
-  transition: transform .7s var(--ease);
-}
-.st-term .prompt { color: var(--cyan); }
-.st-term p + p { margin-top: 2px; }
-.st-term .dim { font-family: var(--sans); font-size: 10.4px; }
-@media (hover: hover) {
-  .card:hover .st-phone { transform: translateY(-6px); }
-  .card:hover .st-term { transform: translateY(-9px); }
-}
 .cz-sync {
   margin-left: auto;
   padding: 2px 11px;
@@ -1401,7 +1339,7 @@ h1 {
   .w-7, .w-6, .w-5 { grid-column: span 3; }
   .w-4 { grid-column: span 2; }
   .card.app { --shot-h: 220px; }
-  .card.c-game { --shot-h: 170px; }
+  .card.app.w-4 { --shot-h: 190px; }
   .pill-a { top: 104px; }
   .pill-b { top: 146px; }
   .now-list { grid-template-columns: 1fr; }
@@ -1415,9 +1353,12 @@ h1 {
   .nav-gh span { display: none; }
   .bento { grid-template-columns: 1fr; }
   .w-7, .w-6, .w-5, .w-4 { grid-column: span 1; }
-  .card.app, .card.c-game { --shot-h: 210px; }
-  .st-phone { left: 5%; width: 54%; }
-  .st-term { top: 124px; right: 4%; width: 38%; }
+  .card.app, .card.app.w-4 { --shot-h: 210px; }
+  .card.app.wide { flex-direction: column; }
+  .wide .shot { flex: none; height: var(--shot-h); min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .wide .shot::after { display: block; }
+  .wide .app-body { padding: 15px 18px; }
+  .app.wide .card-arrow { top: calc(var(--shot-h) + 16px); }
   .now-list a { flex-direction: column; gap: 9px; }
   .hero-facts { grid-template-columns: 1fr 1fr; }
   .foot-links { margin-left: 0; }
