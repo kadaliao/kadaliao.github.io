@@ -1,22 +1,36 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // 先定语言再渲染，免得闪一下另一种语言。默认英语；?lang=zh 或存过的选择优先。
+  (function () {
+    var q = /[?&]lang=(en|zh)\b/.exec(location.search), l = q && q[1];
+    try { l = l || localStorage.getItem('kada:lang'); } catch (e) {}
+    if (l !== 'zh') l = 'en';
+    var r = document.documentElement;
+    r.setAttribute('data-lang', l);
+    r.lang = l === 'zh' ? 'zh-CN' : 'en';
+  })();
+</script>
 <title>Kada Liao — Better late than never.</title>
-<meta name="description" content="Kada Liao，开发者，在北京，喜欢做让生活更轻松的工具：Open Super Agent、Open Agent Docs、sessift、Kitfold、岛民 Islander、Notchfax、Exit、QuickEdit、SuckMyDisk、开心果、Tizi，几个浏览器小游戏，以及 Claude Code、Herdr、DeepSeek Harness 的插件。">
+<meta name="description" content="Kada Liao, a developer in Beijing who builds tools that make life easier: Open Super Agent, OpenTodo, Open Agent Docs, sessift, Kitfold, Islander, Notchfax, Exit, QuickEdit, SuckMyDisk, Kaixinguo, Tizi, a few browser games, and plugins for DeepSeek Harness, Claude Code and Herdr.">
 <meta name="author" content="Kada Liao">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://kadaliao.github.io/">
+<link rel="alternate" hreflang="en" href="https://kadaliao.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://kadaliao.github.io/?lang=zh">
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Kada Liao">
 <meta property="og:title" content="Kada Liao — Better late than never.">
-<meta property="og:description" content="喜欢做让生活更轻松的工具：Open Super Agent、Open Agent Docs、岛民 Islander、Notchfax、Exit、QuickEdit、SuckMyDisk、开心果。">
+<meta property="og:description" content="I build tools that make life easier: Open Super Agent, OpenTodo, Open Agent Docs, Islander, Notchfax, Exit, QuickEdit, SuckMyDisk and more.">
 <meta property="og:url" content="https://kadaliao.github.io/">
-<meta property="og:locale" content="zh_CN">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
 
 <link rel="stylesheet" href="assets/style.css">
@@ -34,23 +48,26 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"></div>
 
-<a class="skip" href="#agents">跳到作品</a>
+<a class="skip" href="#agents"><span lang="en">Skip to the work</span><span lang="zh">跳到作品</span></a>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="回到顶部">
+  <a class="brand" href="#top" aria-label="Back to top" data-zh-label="回到顶部">
     <span class="brand-mark" aria-hidden="true">k</span>
     <span class="brand-text">kada</span>
   </a>
-  <nav class="nav-links" aria-label="主导航">
-    <a href="#agents">Agent</a>
-    <a href="#apps">应用</a>
-    <a href="#games">游戏</a>
-    <a href="#plugins">插件</a>
-    <a href="#recent">最近</a>
-    <a href="#about">关于</a>
+  <nav class="nav-links" aria-label="Main" data-zh-label="主导航">
+    <a href="#agents"><span lang="en">Agents</span><span lang="zh">Agent</span></a>
+    <a href="#apps"><span lang="en">Apps</span><span lang="zh">应用</span></a>
+    <a href="#games"><span lang="en">Games</span><span lang="zh">游戏</span></a>
+    <a href="#plugins"><span lang="en">Plugins</span><span lang="zh">插件</span></a>
+    <a href="#recent"><span lang="en">Recent</span><span lang="zh">最近</span></a>
+    <a href="#about"><span lang="en">About</span><span lang="zh">关于</span></a>
   </nav>
   <div class="nav-right">
-    <button class="kbd-btn" id="palette-open" aria-label="打开命令面板">
+    <button class="lang-btn" id="lang-toggle" aria-label="切换到中文" data-zh-label="Switch to English">
+      <span data-l="en">EN</span><span data-l="zh">中</span>
+    </button>
+    <button class="kbd-btn" id="palette-open" aria-label="Open the command palette" data-zh-label="打开命令面板">
       <kbd>⌘</kbd><kbd>K</kbd>
     </button>
     <a class="nav-gh" href="https://github.com/kadaliao" target="_blank" rel="noopener">
@@ -67,11 +84,14 @@
       <p class="kicker"><span class="pulse" aria-hidden="true"></span>Developer · Beijing</p>
       <h1>Kada <span class="grad">Liao</span></h1>
       <p class="lede">Better late than never.</p>
-      <p class="body">喜欢做让生活更轻松的工具。从知识管理到交易自动化，乐于尝试各种技术栈，解决真实世界的问题。</p>
+      <p class="body">
+        <span lang="en">I like building tools that make life easier. From knowledge management to trading automation, I enjoy trying different tech stacks to solve real-world problems.</span>
+        <span lang="zh">喜欢做让生活更轻松的工具。从知识管理到交易自动化，乐于尝试各种技术栈，解决真实世界的问题。</span>
+      </p>
 
       <div class="cta">
         <a class="btn btn-primary" href="#agents">
-          看作品
+          <span lang="en">See the work</span><span lang="zh">看作品</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </a>
         <a class="btn btn-ghost" href="https://github.com/kadaliao" target="_blank" rel="noopener">GitHub <span class="dim">@kadaliao</span></a>
@@ -79,16 +99,16 @@
 
       <dl class="hero-facts">
         <div>
-          <dt>应用</dt>
-          <dd>13 个 · Mac / iPhone / Android / 电视 / Linux</dd>
+          <dt><span lang="en">Apps</span><span lang="zh">应用</span></dt>
+          <dd><span lang="en">14 · Mac / iPhone / Android / TV / Linux</span><span lang="zh">14 个 · Mac / iPhone / Android / 电视 / Linux</span></dd>
         </div>
         <div>
-          <dt>还有</dt>
-          <dd>3 个网页游戏 · 3 个工具的插件</dd>
+          <dt><span lang="en">Also</span><span lang="zh">还有</span></dt>
+          <dd><span lang="en">5 browser games · plugins for 3 tools</span><span lang="zh">5 个网页游戏 · 3 个工具的插件</span></dd>
         </div>
         <div>
-          <dt>最近更新</dt>
-          <dd id="last-push" data-repos="open-super-agent open-agent-docs sessift kitfold open-computer-use islander notchfax exit quickedit suck-my-disk kaixinguo kaixinguo-ios kaixinguo-android Tizi chezmate cooking-god viral-king lifegame dsh-bots dsh-plugins claude-mods herdr-plugins">Exit</dd>
+          <dt><span lang="en">Last update</span><span lang="zh">最近更新</span></dt>
+          <dd id="last-push" data-repos="open-super-agent open-agent-docs sessift kitfold open-computer-use opentodo islander notchfax exit exit-effects quickedit suck-my-disk kaixinguo kaixinguo-ios kaixinguo-android Tizi chezmate cooking-god viral-king lifegame vim-dopa hi-spell dsh-finance dsh-bots dsh-plugins dsh-images claude-mods herdr-plugins"><span lang="en">Kaixinguo</span><span lang="zh">开心果</span></dd>
         </div>
       </dl>
     </div>
@@ -100,44 +120,45 @@
           <span class="term-title">brew · kadaliao/tap</span>
         </div>
         <div class="term-body">
-          <p class="term-line dim"># 用 Homebrew 装，点一行就复制</p>
+          <p class="term-line dim"><span lang="en"># Install with Homebrew. Click a line to copy it</span><span lang="zh"># 用 Homebrew 装，点一行就复制</span></p>
 
           <button class="term-cmd copy-btn" data-copy="brew install --cask kadaliao/tap/open-super-agent">
             <span class="prompt">$</span><span class="cmd">brew install --cask kadaliao/tap/open-super-agent</span>
-            <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
+            <span class="copy-state"></span>
           </button>
-          <p class="term-out">常驻 AI 队友 · macOS 桌面 App</p>
+          <p class="term-out"><span lang="en">An always-on AI teammate · macOS app</span><span lang="zh">常驻 AI 队友 · macOS 桌面 App</span></p>
+
+          <button class="term-cmd copy-btn" data-copy="brew install --cask kadaliao/tap/opentodo">
+            <span class="prompt">$</span><span class="cmd">brew install --cask kadaliao/tap/opentodo</span>
+            <span class="copy-state"></span>
+          </button>
+          <p class="term-out"><span lang="en">OpenTodo: an open-source to-do list, native on the Mac</span><span lang="zh">OpenTodo：为 Mac 原生打造的开源待办清单</span></p>
 
           <button class="term-cmd copy-btn" data-copy="brew install --cask kadaliao/tap/islander">
             <span class="prompt">$</span><span class="cmd">brew install --cask kadaliao/tap/islander</span>
-            <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
+            <span class="copy-state"></span>
           </button>
-          <p class="term-out">岛民：把菜单栏图标藏进刘海</p>
+          <p class="term-out"><span lang="en">Islander: tuck menu bar icons into the notch</span><span lang="zh">岛民：把菜单栏图标藏进刘海</span></p>
 
-          <button class="term-cmd copy-btn" data-copy="brew install kadaliao/tap/open-agent-docs">
-            <span class="prompt">$</span><span class="cmd">brew install kadaliao/tap/open-agent-docs</span>
-            <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
-          </button>
-          <p class="term-out">人和 AI Agent 一起写的文档</p>
-
-          <p class="term-line dim term-gap"># tap 里还有这些，点名字复制安装命令</p>
+          <p class="term-line dim term-gap"><span lang="en"># More in the tap. Click a name to copy its install command</span><span lang="zh"># tap 里还有这些，点名字复制安装命令</span></p>
           <div class="term-tags">
-            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/notchfax">notchfax</button>
             <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/exit">exit</button>
+            <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/notchfax">notchfax</button>
             <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/quickedit">quickedit</button>
             <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/kitfold">kitfold</button>
             <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/suck-my-disk">suck-my-disk</button>
             <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/kaixinguo">kaixinguo</button>
             <button class="copy-btn" data-copy="brew install --cask kadaliao/tap/tizi-desktop">tizi-desktop</button>
+            <button class="copy-btn" data-copy="brew install kadaliao/tap/open-agent-docs">open-agent-docs</button>
             <button class="copy-btn" data-copy="brew install kadaliao/tap/sessift">sessift</button>
             <button class="copy-btn" data-copy="brew install kadaliao/tap/ocu">ocu</button>
             <button class="copy-btn" data-copy="brew install kadaliao/tap/tizi">tizi</button>
           </div>
 
-          <p class="term-line dim term-gap"># 其他的在各自仓库的 Releases</p>
+          <p class="term-line dim term-gap"><span lang="en"># The rest are on each repo's Releases page</span><span lang="zh"># 其他的在各自仓库的 Releases</span></p>
           <ul class="term-rel">
-            <li><a href="https://github.com/kadaliao/kaixinguo-android/releases/latest" target="_blank" rel="noopener">开心果 Android</a><span>APK · 手机、电视、盒子</span></li>
-            <li><a href="https://github.com/kadaliao/chezmate/releases/latest" target="_blank" rel="noopener">Chezmate</a><span>macOS · Apple 芯片</span></li>
+            <li><a href="https://github.com/kadaliao/kaixinguo-android/releases/latest" target="_blank" rel="noopener"><span lang="en">Kaixinguo Android</span><span lang="zh">开心果 Android</span></a><span><span lang="en">APK · phones, TVs, boxes</span><span lang="zh">APK · 手机、电视、盒子</span></span></li>
+            <li><a href="https://github.com/kadaliao/chezmate/releases/latest" target="_blank" rel="noopener">Chezmate</a><span><span lang="en">macOS · Apple silicon</span><span lang="zh">macOS · Apple 芯片</span></span></li>
           </ul>
         </div>
       </div>
@@ -147,8 +168,8 @@
   <!-- ───────────────────────── agents ───────────────────────── -->
   <section id="agents" class="section">
     <div class="section-head reveal">
-      <h2>Agent 工具</h2>
-      <p>给 AI agent 一台电脑、一份文档和一双手，管好它的技能，找回它的会话</p>
+      <h2><span lang="en">Agent tools</span><span lang="zh">Agent 工具</span></h2>
+      <p><span lang="en">Give an AI agent a computer, a doc and a pair of hands; manage its skills, find its sessions again</span><span lang="zh">给 AI agent 一台电脑、一份文档和一双手，管好它的技能，找回它的会话</span></p>
     </div>
 
     <div class="bento">
@@ -162,9 +183,12 @@
             <h3>Open Super Agent</h3>
             <span class="card-badges"><span class="lang" data-lang="rust">Rust</span><span class="lang" data-lang="python">Python</span><span class="stars" data-repo="open-super-agent"></span></span>
           </div>
-          <p class="card-desc">可以自己部署的常驻 AI 队友：会聊天，会派活，还有一台能看、能接手的电脑。开源，可替代 Grok Bot，模型自选。服务端是 Rust 写的，桌面 App 下载打开就能用。</p>
+          <p class="card-desc">
+            <span lang="en">A self-hosted, always-on AI teammate that chats, takes on tasks and has its own computer you can watch and take over. Hand it work and see how far it got: add a word mid-task, answer when it stops to ask, follow every request on a board. Open source, an alternative to Grok Bot, bring your own model.</span>
+            <span lang="zh">可以自己部署的常驻 AI 队友：会聊天，会派活，还有一台能看、能接手的电脑。把事交出去、看得见做到哪：任务做到一半能补一句，它会停下来问你，需求看板跟进每件事。开源，可替代 Grok Bot，模型自选。</span>
+          </p>
           <ul class="chips">
-            <li>macOS 桌面 App</li><li>iPhone（内测）</li><li>Docker 部署</li><li>飞书 / 钉钉 / 企业微信 / Telegram</li><li>事件与定时任务</li><li>和 Bot 一起写文档</li>
+            <li><span lang="en">macOS app</span><span lang="zh">macOS 桌面 App</span></li><li><span lang="en">iPhone (beta)</span><span lang="zh">iPhone（内测）</span></li><li><span lang="en">Docker</span><span lang="zh">Docker 部署</span></li><li><span lang="en">Feishu / DingTalk / WeCom / Telegram</span><span lang="zh">飞书 / 钉钉 / 企业微信 / Telegram</span></li><li><span lang="en">Request board</span><span lang="zh">需求看板</span></li><li><span lang="en">Self-tidying memory</span><span lang="zh">记忆自己整理</span></li><li><span lang="en">App market: Docs, Open Artifact</span><span lang="zh">应用市场：文档、Open Artifact</span></li>
           </ul>
           <p class="card-note">brew install --cask kadaliao/tap/open-super-agent</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
@@ -174,17 +198,20 @@
       <a class="card app w-5 c-oad reveal" style="--i:1" href="https://github.com/kadaliao/open-agent-docs" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/oad-page.webp" width="1000" height="625" alt="" loading="lazy" decoding="async">
-          <span class="pill pill-a"><i>林</i>在浏览器里写</span>
-          <span class="pill pill-b"><i class="spark">✦</i>Claude 通过 MCP 读写</span>
+          <span class="pill pill-a"><i>林</i><span lang="en">writes in the browser</span><span lang="zh">在浏览器里写</span></span>
+          <span class="pill pill-b"><i class="spark">✦</i><span lang="en">Claude edits over MCP</span><span lang="zh">Claude 通过 MCP 读写</span></span>
         </div>
         <div class="app-body">
           <div class="card-top">
             <h3>Open Agent Docs</h3>
             <span class="card-badges"><span class="lang" data-lang="rust">Rust</span><span class="stars" data-repo="open-agent-docs"></span></span>
           </div>
-          <p class="card-desc">人和 AI Agent 一起写的文档，可以看成开源、为 Agent 而生的 Notion。你在浏览器里写，Claude Code、Codex 通过 MCP 按块读写，评论里 @ 它就来改。</p>
+          <p class="card-desc">
+            <span lang="en">Docs that people and AI agents write together, think of it as an open-source Notion made for agents. You write in the browser; Claude Code and Codex read and edit block by block over MCP, and @-mentioning one in a comment brings it over to make the change.</span>
+            <span lang="zh">人和 AI Agent 一起写的文档，可以看成开源、为 Agent 而生的 Notion。你在浏览器里写，Claude Code、Codex 通过 MCP 按块读写，评论里 @ 它就来改。</span>
+          </p>
           <ul class="chips">
-            <li>按块改、自动合并</li><li>评论 @ Agent</li><li>版本历史</li><li>数据库视图</li><li>4 种语言 SDK</li>
+            <li><span lang="en">Block edits, auto-merged</span><span lang="zh">按块改、自动合并</span></li><li><span lang="en">@ an agent in comments</span><span lang="zh">评论 @ Agent</span></li><li><span lang="en">Version history</span><span lang="zh">版本历史</span></li><li><span lang="en">Database views</span><span lang="zh">数据库视图</span></li><li><span lang="en">SDKs in 4 languages</span><span lang="zh">4 种语言 SDK</span></li>
           </ul>
           <p class="card-note">brew install kadaliao/tap/open-agent-docs</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
@@ -200,7 +227,10 @@
             <h3>sessift</h3>
             <span class="card-badges"><span class="lang" data-lang="rust">Rust</span><span class="stars" data-repo="sessift"></span></span>
           </div>
-          <p class="card-desc">在本机和其他机器上一起搜索、浏览、恢复 AI 编程助手的会话。数据不同步，查询时 SSH 过去现场查，只把结果传回来。</p>
+          <p class="card-desc">
+            <span lang="en">Search, browse and resume AI coding sessions on this machine and your others at once. Nothing is synced: each query runs over SSH on the other machine and only the results come back. Newest messages first, under the title the agent gave the session.</span>
+            <span lang="zh">在本机和其他机器上一起搜索、浏览、恢复 AI 编程助手的会话。数据不同步，查询时 SSH 过去现场查，只把结果传回来。最新的消息在前，列表里显示 agent 起的标题。</span>
+          </p>
           <ul class="chips">
             <li>Claude Code</li><li>Codex</li><li>Pi</li><li>OpenCode</li><li>Grok</li>
           </ul>
@@ -218,9 +248,12 @@
             <h3>Kitfold</h3>
             <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="kitfold"></span></span>
           </div>
-          <p class="card-desc">看清每个 coding agent 实际加载了哪些 Skills 和指令文件（CLAUDE.md、AGENTS.md……），在一张「技能 × Agent」表里按 agent、按项目开关。每次改动先给你看 diff，改错了能撤销。</p>
+          <p class="card-desc">
+            <span lang="en">See which Skills and instruction files (CLAUDE.md, AGENTS.md…) each coding agent actually loads, and switch them on or off per agent and per project in one skills × agents table. Every change shows you a diff first and can be undone.</span>
+            <span lang="zh">看清每个 coding agent 实际加载了哪些 Skills 和指令文件（CLAUDE.md、AGENTS.md……），在一张「技能 × Agent」表里按 agent、按项目开关。每次改动先给你看 diff，改错了能撤销。</span>
+          </p>
           <ul class="chips">
-            <li>认得 76 个 Agent</li><li>实际生效视图</li><li>技能 × Agent 矩阵</li><li>Profiles</li><li>kitfold 命令行</li><li>中文 / English</li>
+            <li><span lang="en">Knows 76 agents</span><span lang="zh">认得 76 个 Agent</span></li><li><span lang="en">Effective view</span><span lang="zh">实际生效视图</span></li><li><span lang="en">Skills × agents matrix</span><span lang="zh">技能 × Agent 矩阵</span></li><li>Profiles</li><li><span lang="en">kitfold CLI</span><span lang="zh">kitfold 命令行</span></li><li>English / 中文</li>
           </ul>
           <p class="card-note">brew install --cask kadaliao/tap/kitfold · macOS 15+</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
@@ -232,15 +265,15 @@
           <div class="mock-win">
             <div class="mock-bar">
               <span class="tl"></span><span class="tl"></span><span class="tl"></span>
-              <span class="mock-title">ocu · 文本编辑</span>
+              <span class="mock-title">ocu · TextEdit</span>
             </div>
             <div class="ax-body">
-              <p class="ax-line dim">app: 文本编辑 | window: 未命名</p>
-              <p class="ax-line"><b>e112</b> CheckBox "粗体" <i>[checked]</i></p>
-              <p class="ax-line"><b>e107</b> PopUpButton "字样" = "Helvetica"</p>
+              <p class="ax-line dim">app: TextEdit | window: Untitled</p>
+              <p class="ax-line"><b>e112</b> CheckBox "Bold" <i>[checked]</i></p>
+              <p class="ax-line"><b>e107</b> PopUpButton "Typeface" = "Helvetica"</p>
               <p class="ax-line"><b>e131</b> TextArea "hello"</p>
-              <p class="ax-sep">按下 e112 之后，回复里只有变了的那一行</p>
-              <p class="ax-line changed"><b>e112</b> CheckBox "粗体"</p>
+              <p class="ax-sep"><span lang="en">after pressing e112, the reply has only the line that changed</span><span lang="zh">按下 e112 之后，回复里只有变了的那一行</span></p>
+              <p class="ax-line changed"><b>e112</b> CheckBox "Bold"</p>
             </div>
           </div>
         </div>
@@ -249,11 +282,14 @@
             <h3>open-computer-use</h3>
             <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="open-computer-use"></span></span>
           </div>
-          <p class="card-desc">让 AI agent 用文字看见、操作 Mac 应用：把辅助功能树变成几行带 ref 的文字，模型按 ref 点，不用猜像素，截图只作兜底。同样四个任务，时间是 agent-desktop 的一半，输入 token 是它的八分之一。</p>
+          <p class="card-desc">
+            <span lang="en">Lets an AI agent see and drive Mac apps through text: the accessibility tree becomes a few lines with refs, and the model clicks by ref instead of guessing pixels, with screenshots only as a fallback. On the same four tasks it takes half the time of agent-desktop and an eighth of the input tokens.</span>
+            <span lang="zh">让 AI agent 用文字看见、操作 Mac 应用：把辅助功能树变成几行带 ref 的文字，模型按 ref 点，不用猜像素，截图只作兜底。同样四个任务，时间是 agent-desktop 的一半，输入 token 是它的八分之一。</span>
+          </p>
           <ul class="chips">
-            <li>MCP 服务</li><li>回复只报变化</li><li>批量操作</li><li>截图兜底</li><li>动作缓存重放</li>
+            <li><span lang="en">MCP server</span><span lang="zh">MCP 服务</span></li><li><span lang="en">Replies with changes only</span><span lang="zh">回复只报变化</span></li><li><span lang="en">Batched actions</span><span lang="zh">批量操作</span></li><li><span lang="en">Screenshot fallback</span><span lang="zh">截图兜底</span></li><li><span lang="en">Cached replays</span><span lang="zh">动作缓存重放</span></li>
           </ul>
-          <p class="card-note">brew install kadaliao/tap/ocu · Apple 芯片</p>
+          <p class="card-note">brew install kadaliao/tap/ocu · <span lang="en">Apple silicon</span><span lang="zh">Apple 芯片</span></p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
@@ -264,26 +300,30 @@
   <!-- ───────────────────────── apps ───────────────────────── -->
   <section id="apps" class="section">
     <div class="section-head reveal">
-      <h2>应用</h2>
-      <p>Mac 上的小工具，和几个跨平台的应用</p>
+      <h2><span lang="en">Apps</span><span lang="zh">应用</span></h2>
+      <p><span lang="en">Small tools for the Mac, and a few apps that run everywhere</span><span lang="zh">Mac 上的小工具，和几个跨平台的应用</span></p>
     </div>
 
     <div class="bento">
 
-      <a class="card app w-7 c-isl reveal" style="--i:0" href="https://github.com/kadaliao/islander" target="_blank" rel="noopener">
+      <a class="card app w-7 c-todo reveal" style="--i:0" href="https://kadaliao.github.io/opentodo/" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
-          <img class="main" src="assets/img/islander-island.webp" width="880" height="385" alt="" loading="lazy" decoding="async">
+          <img class="main" src="assets/img/opentodo-board.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+          <img class="ph ph-i" src="assets/img/opentodo-iphone.webp" width="360" height="782" alt="" loading="lazy" decoding="async">
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3>岛民 <span class="h3-en">Islander</span></h3>
-            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="islander"></span></span>
+            <h3>OpenTodo</h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="lang" data-lang="go">Go</span><span class="lang" data-lang="dart">Dart</span><span class="stars" data-repo="opentodo"></span></span>
           </div>
-          <p class="card-desc">把菜单栏图标藏进刘海：鼠标移到刘海上，它们就出现在灵动岛里，点一下，菜单在下面打开。没有刘海的 Mac 也有一个虚拟的。</p>
+          <p class="card-desc">
+            <span lang="en">An open-source to-do list, native on the Mac and iPhone, that works offline and syncs through a Go server you can host yourself. Type “meeting tomorrow 3pm #work !high” and the date, tag and priority are picked out; list, board, timeline and calendar views; repeats that know public holidays and the lunar calendar.</span>
+            <span lang="zh">开源的多端待办清单，Mac 和 iPhone 是原生客户端，离线就能用，同步服务（Go）可以自己部署。快速添加里写「明天下午3点开会 #工作 !高」，日期、标签、优先级自动认出来；列表、看板、时间线、日历几种看法，重复任务连法定节假日和农历都算进去。</span>
+          </p>
           <ul class="chips">
-            <li>拖拽整理菜单栏</li><li>永远隐藏（按 ⌥ 显示）</li><li>跟随深浅色</li><li>自动更新</li><li>macOS 14+</li>
+            <li><span lang="en">Natural-language quick add</span><span lang="zh">一句话添加</span></li><li><span lang="en">Calendar</span><span lang="zh">日历</span></li><li><span lang="en">Focus · habits · countdowns</span><span lang="zh">专注 · 习惯 · 倒数日</span></li><li><span lang="en">Eisenhower matrix</span><span lang="zh">四象限</span></li><li><span lang="en">“Plan my day”</span><span lang="zh">帮我排一下</span></li><li><span lang="en">Self-hosted sync</span><span lang="zh">自部署同步</span></li>
           </ul>
-          <p class="card-note">brew install --cask kadaliao/tap/islander</p>
+          <p class="card-note">brew install --cask kadaliao/tap/opentodo · macOS 26+</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
@@ -296,21 +336,45 @@
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3><a class="card-link" href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener">开心果</a></h3>
+            <h3><a class="card-link" href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener"><span lang="en">Kaixinguo</span><span lang="zh">开心果</span></a></h3>
             <span class="card-badges"><span class="lang" data-lang="go">Go</span><span class="lang" data-lang="swift">Swift</span><span class="lang" data-lang="kotlin">Kotlin</span><span class="stars" data-repo="kaixinguo kaixinguo-ios kaixinguo-android"></span></span>
           </div>
-          <p class="card-desc">红果短剧的极简客户端：无广告、不烧心。Mac、iPhone、Android 都是原生写的，现在 Apple TV 和安卓电视上也能看，手机还能投屏到电视。</p>
+          <p class="card-desc">
+            <span lang="en">A minimal client for the Hongguo short-drama service: no ads, no stress. Native on Mac, iPhone and Android, on Apple TV and Android TV too, and phones can cast to the TV. Hide shows you don't want to see; an experimental Windows build is in the works.</span>
+            <span lang="zh">红果短剧的极简客户端：无广告、不烧心。Mac、iPhone、Android 都是原生写的，Apple TV 和安卓电视上也能看，手机还能投屏到电视。不想看的剧右键就能屏蔽，Windows 试验版也在路上。</span>
+          </p>
           <ul class="plats">
-            <li><a href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener" data-label="开心果 macOS">macOS</a></li>
-            <li><a href="https://github.com/kadaliao/kaixinguo-ios" target="_blank" rel="noopener" data-label="开心果 iOS">iPhone / iPad / Apple TV</a></li>
-            <li><a href="https://github.com/kadaliao/kaixinguo-android" target="_blank" rel="noopener" data-label="开心果 Android">Android / 电视</a></li>
+            <li><a href="https://github.com/kadaliao/kaixinguo" target="_blank" rel="noopener" data-label="Kaixinguo macOS" data-label-zh="开心果 macOS">macOS</a></li>
+            <li><a href="https://github.com/kadaliao/kaixinguo-ios" target="_blank" rel="noopener" data-label="Kaixinguo iOS" data-label-zh="开心果 iOS">iPhone / iPad / Apple TV</a></li>
+            <li><a href="https://github.com/kadaliao/kaixinguo-android" target="_blank" rel="noopener" data-label="Kaixinguo Android" data-label-zh="开心果 Android"><span lang="en">Android / TV</span><span lang="zh">Android / 电视</span></a></li>
           </ul>
-          <p class="card-note">弹幕 · AirPlay / DLNA 投屏 · 观看记录只存在本机</p>
+          <p class="card-note"><span lang="en">Danmaku · AirPlay / DLNA casting · history stays on your device · Chinese UI</span><span lang="zh">弹幕 · AirPlay / DLNA 投屏 · 观看记录只存在本机</span></p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </div>
 
-      <a class="card app w-5 c-nfax reveal" style="--i:2" href="https://github.com/kadaliao/notchfax" target="_blank" rel="noopener">
+      <a class="card app w-7 c-isl reveal" style="--i:2" href="https://github.com/kadaliao/islander" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/islander-island.webp" width="880" height="385" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3><span lang="en">Islander</span><span lang="zh">岛民 <span class="h3-en">Islander</span></span></h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="islander"></span></span>
+          </div>
+          <p class="card-desc">
+            <span lang="en">Tuck menu bar icons into the notch: point at the notch and they drop down in a Dynamic Island; click one and its menu opens below. Macs without a notch get a virtual one.</span>
+            <span lang="zh">把菜单栏图标藏进刘海：鼠标移到刘海上，它们就出现在灵动岛里，点一下，菜单在下面打开。没有刘海的 Mac 也有一个虚拟的。</span>
+          </p>
+          <ul class="chips">
+            <li><span lang="en">Drag to arrange</span><span lang="zh">拖拽整理菜单栏</span></li><li><span lang="en">Always hidden (⌥ to show)</span><span lang="zh">永远隐藏（按 ⌥ 显示）</span></li><li><span lang="en">Follows light / dark</span><span lang="zh">跟随深浅色</span></li><li><span lang="en">Auto-updates</span><span lang="zh">自动更新</span></li><li>macOS 14+</li>
+          </ul>
+          <p class="card-note">brew install --cask kadaliao/tap/islander</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-5 c-nfax reveal" style="--i:3" href="https://github.com/kadaliao/notchfax" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/notchfax-receipt.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
         </div>
@@ -319,34 +383,19 @@
             <h3>Notchfax</h3>
             <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="notchfax"></span></span>
           </div>
-          <p class="card-desc">住在刘海里的小打印机：纸从屏幕顶部正中吐出来，可以抓着晃、横着撕、拖出去存成图片。印那年今日的照片和大头贴，给陌生人发匿名传真，把终端输出印成小票。</p>
+          <p class="card-desc">
+            <span lang="en">A tiny printer that lives in the notch: paper rolls out of the top of the screen, and you can shake it, tear it off sideways or drag it out to save as an image. Print this day's photos from years past and photo-booth strips, fax strangers anonymously, turn terminal output into receipts.</span>
+            <span lang="zh">住在刘海里的小打印机：纸从屏幕顶部正中吐出来，可以抓着晃、横着撕、拖出去存成图片。印那年今日的照片和大头贴，给陌生人发匿名传真，把终端输出印成小票。</span>
+          </p>
           <ul class="chips">
-            <li>那年今日</li><li>大头贴</li><li>匿名传真</li><li>notchfax print</li><li>今日 AI 花费</li>
+            <li><span lang="en">On this day</span><span lang="zh">那年今日</span></li><li><span lang="en">Photo booth</span><span lang="zh">大头贴</span></li><li><span lang="en">Anonymous fax</span><span lang="zh">匿名传真</span></li><li>notchfax print</li><li><span lang="en">Today's AI spend</span><span lang="zh">今日 AI 花费</span></li>
           </ul>
           <p class="card-note">brew install --cask kadaliao/tap/notchfax</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <a class="card app w-7 c-smd reveal" style="--i:3" href="https://github.com/kadaliao/suck-my-disk" target="_blank" rel="noopener">
-        <div class="shot" aria-hidden="true">
-          <img class="main" src="assets/img/smd-overview.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
-        </div>
-        <div class="app-body">
-          <div class="card-top">
-            <h3>SuckMyDisk</h3>
-            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="suck-my-disk"></span></span>
-          </div>
-          <p class="card-desc">给 macOS 26 的磁盘空间工具。认得出项目、渲染帧、开发缓存、本地模型、大文件和浏览器数据，告诉你哪些能放心删、删了实际能腾出多少、怎么找回来；也能卸载应用，或者只清它的缓存。</p>
-          <ul class="chips">
-            <li>只在本地</li><li>实时索引</li><li>卸载应用</li><li>每天的变化</li><li>smd 命令行</li><li>中文 / English</li>
-          </ul>
-          <p class="card-note">brew install --cask kadaliao/tap/suck-my-disk · iCloud、.git 永远不碰</p>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
-        </div>
-      </a>
-
-      <a class="card app w-6 c-qe reveal" style="--i:4" href="https://github.com/kadaliao/quickedit" target="_blank" rel="noopener">
+      <a class="card app w-5 c-qe reveal" style="--i:4" href="https://github.com/kadaliao/quickedit" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/qe-markdown.webp" width="1200" height="875" alt="" loading="lazy" decoding="async">
         </div>
@@ -355,16 +404,40 @@
             <h3>QuickEdit</h3>
             <span class="card-badges"><span class="lang" data-lang="go">Go</span><span class="stars" data-repo="quickedit"></span></span>
           </div>
-          <p class="card-desc">极致快速的轻量编辑器：看代码、改配置、读 Markdown、翻日志，打开就用，用完就走。原生 GPU 绘制，应用 12&nbsp;MB；打开 10.8 万行的 Go 文件，冷启动 0.5 秒，开着窗口时 68 毫秒。</p>
+          <p class="card-desc">
+            <span lang="en">A blazing-fast, lightweight editor for reading code, tweaking configs, reading Markdown and scanning logs: open, edit, gone. Native GPU rendering in a 12&nbsp;MB app; a 108,000-line Go file opens in 0.5&nbsp;s cold, 68&nbsp;ms with a window already open.</span>
+            <span lang="zh">极致快速的轻量编辑器：看代码、改配置、读 Markdown、翻日志，打开就用，用完就走。原生 GPU 绘制，应用 12&nbsp;MB；打开 10.8 万行的 Go 文件，冷启动 0.5 秒，开着窗口时 68 毫秒。</span>
+          </p>
           <ul class="chips">
-            <li>Markdown 并排预览</li><li>标签页</li><li>文件树</li><li>打印 / 导出 PDF</li><li>qe 命令行</li><li>Apple 芯片</li>
+            <li><span lang="en">Markdown side-by-side preview</span><span lang="zh">Markdown 并排预览</span></li><li><span lang="en">Tabs</span><span lang="zh">标签页</span></li><li><span lang="en">File tree</span><span lang="zh">文件树</span></li><li><span lang="en">Print / PDF</span><span lang="zh">打印 / 导出 PDF</span></li><li><span lang="en">qe CLI</span><span lang="zh">qe 命令行</span></li><li><span lang="en">Apple silicon</span><span lang="zh">Apple 芯片</span></li>
           </ul>
           <p class="card-note">brew install --cask kadaliao/tap/quickedit</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <a class="card app w-6 c-exit reveal" style="--i:5" href="https://github.com/kadaliao/exit" target="_blank" rel="noopener">
+      <a class="card app w-7 c-smd reveal" style="--i:5" href="https://github.com/kadaliao/suck-my-disk" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/smd-overview.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3>SuckMyDisk</h3>
+            <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="suck-my-disk"></span></span>
+          </div>
+          <p class="card-desc">
+            <span lang="en">A fast, honest disk-space tool for macOS 26. It recognizes projects, render frames, dev caches, local models, large files and browser data, and tells you what can safely go, how much you'll really get back and how to recover it. It also uninstalls apps, or clears just their caches.</span>
+            <span lang="zh">给 macOS 26 的磁盘空间工具。认得出项目、渲染帧、开发缓存、本地模型、大文件和浏览器数据，告诉你哪些能放心删、删了实际能腾出多少、怎么找回来；也能卸载应用，或者只清它的缓存。</span>
+          </p>
+          <ul class="chips">
+            <li><span lang="en">Local only</span><span lang="zh">只在本地</span></li><li><span lang="en">Live index</span><span lang="zh">实时索引</span></li><li><span lang="en">App uninstaller</span><span lang="zh">卸载应用</span></li><li><span lang="en">Daily changes</span><span lang="zh">每天的变化</span></li><li><span lang="en">smd CLI</span><span lang="zh">smd 命令行</span></li><li>English / 中文</li>
+          </ul>
+          <p class="card-note">brew install --cask kadaliao/tap/suck-my-disk · <span lang="en">never touches iCloud or .git</span><span lang="zh">iCloud、.git 永远不碰</span></p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-6 c-exit reveal" style="--i:6" href="https://github.com/kadaliao/exit" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/exit-effects.webp" width="890" height="374" alt="" loading="lazy" decoding="async">
         </div>
@@ -373,16 +446,19 @@
             <h3>Exit</h3>
             <span class="card-badges"><span class="lang" data-lang="swift">Swift</span><span class="stars" data-repo="exit"></span></span>
           </div>
-          <p class="card-desc">给每个窗口一个体面的退场：窗口关闭、打开、最小化时，在原地播放 GPU 动画，碎裂、燃烧、融化、被黑洞吸走。特效就是 .metal 文件，也可以说一句话让 Claude 写。</p>
+          <p class="card-desc">
+            <span lang="en">Give every window a proper exit: GPU animations right where a window closes, opens or minimizes. It shatters, burns, melts or falls into a black hole. Effects are .metal files; describe one and any AI service writes it, then share it in the effect market.</span>
+            <span lang="zh">给每个窗口一个体面的退场：窗口关闭、打开、最小化时，在原地播放 GPU 动画，碎裂、燃烧、融化、被黑洞吸走。特效就是 .metal 文件，说一句话让任意 AI 服务写，写好了一键投到特效市场。</span>
+          </p>
           <ul class="chips">
-            <li>14 个内置特效</li><li>从真实的最后一帧开始</li><li>保存即热重载</li><li>按 App 排除</li><li>菜单栏 App</li>
+            <li><span lang="en">14 built-in effects</span><span lang="zh">14 个内置特效</span></li><li><span lang="en">Effect market</span><span lang="zh">特效市场</span></li><li><span lang="en">Starts from the real last frame</span><span lang="zh">从真实的最后一帧开始</span></li><li><span lang="en">Hot reload</span><span lang="zh">保存即热重载</span></li><li><span lang="en">Auto-updates</span><span lang="zh">自动更新</span></li>
           </ul>
           <p class="card-note">brew install --cask kadaliao/tap/exit</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <a class="card app w-6 c-tizi reveal" style="--i:6" href="https://github.com/kadaliao/Tizi" target="_blank" rel="noopener">
+      <a class="card app w-6 c-tizi reveal" style="--i:7" href="https://github.com/kadaliao/Tizi" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/tizi-config.webp" width="1100" height="758" alt="" loading="lazy" decoding="async">
           <img class="side" src="assets/img/tizi-setup.webp" width="460" height="664" alt="" loading="lazy" decoding="async">
@@ -392,31 +468,34 @@
             <h3>Tizi</h3>
             <span class="card-badges"><span class="lang" data-lang="go">Go</span><span class="stars" data-repo="Tizi"></span></span>
           </div>
-          <p class="card-desc">基于 Mihomo 的代理工具。填好机场订阅点「连接」：国内网站直连，海外网站走代理，不用自己写规则。</p>
+          <p class="card-desc">
+            <span lang="en">A proxy tool built on Mihomo. Paste your subscription and click Connect: sites in China go direct, everything else goes through the proxy, no rules to write.</span>
+            <span lang="zh">基于 Mihomo 的代理工具。填好机场订阅点「连接」：国内网站直连，海外网站走代理，不用自己写规则。</span>
+          </p>
           <ul class="chips">
-            <li>macOS 桌面版</li><li>终端版</li><li>Ubuntu</li><li>内网 OpenVPN</li><li>Tailscale</li><li>Claude 线路保护</li>
+            <li><span lang="en">macOS app</span><span lang="zh">macOS 桌面版</span></li><li><span lang="en">Terminal UI</span><span lang="zh">终端版</span></li><li>Ubuntu</li><li><span lang="en">Intranet OpenVPN</span><span lang="zh">内网 OpenVPN</span></li><li>Tailscale</li><li><span lang="en">Claude route guard</span><span lang="zh">Claude 线路保护</span></li>
           </ul>
-          <p class="card-note">brew install --cask kadaliao/tap/tizi-desktop · 终端版 brew install kadaliao/tap/tizi</p>
+          <p class="card-note">brew install --cask kadaliao/tap/tizi-desktop · <span lang="en">TUI:</span><span lang="zh">终端版</span> brew install kadaliao/tap/tizi</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <a class="card app w-6 c-chez reveal" style="--i:7" href="https://github.com/kadaliao/chezmate" target="_blank" rel="noopener">
+      <a class="card app w-12 wide c-chez reveal" style="--i:8" href="https://github.com/kadaliao/chezmate" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <div class="mock-win">
             <div class="mock-bar">
               <span class="tl"></span><span class="tl"></span><span class="tl"></span>
-              <span class="mock-title">概览</span>
-              <span class="cz-sync">同步</span>
+              <span class="mock-title"><span lang="en">Overview</span><span lang="zh">概览</span></span>
+              <span class="cz-sync"><span lang="en">Sync</span><span lang="zh">同步</span></span>
             </div>
             <div class="cz-body">
-              <p class="cz-group">需要你决定</p>
-              <p class="cz-row"><i class="dot red"></i>.zshrc<span>两边都改了</span></p>
-              <p class="cz-group">这台电脑上改过</p>
-              <p class="cz-row"><i class="dot yellow"></i>.gitconfig<span>存到共享版本</span></p>
-              <p class="cz-row"><i class="dot yellow"></i>.config/ghostty/config<span>存到共享版本</span></p>
-              <p class="cz-group">有新版本</p>
-              <p class="cz-row"><i class="dot blue"></i>.config/nvim/init.lua<span>更新这台电脑</span></p>
+              <p class="cz-group"><span lang="en">Needs your decision</span><span lang="zh">需要你决定</span></p>
+              <p class="cz-row"><i class="dot red"></i>.zshrc<span><span lang="en">changed on both sides</span><span lang="zh">两边都改了</span></span></p>
+              <p class="cz-group"><span lang="en">Changed on this computer</span><span lang="zh">这台电脑上改过</span></p>
+              <p class="cz-row"><i class="dot yellow"></i>.gitconfig<span><span lang="en">save to shared</span><span lang="zh">存到共享版本</span></span></p>
+              <p class="cz-row"><i class="dot yellow"></i>.config/ghostty/config<span><span lang="en">save to shared</span><span lang="zh">存到共享版本</span></span></p>
+              <p class="cz-group"><span lang="en">New version available</span><span lang="zh">有新版本</span></p>
+              <p class="cz-row"><i class="dot blue"></i>.config/nvim/init.lua<span><span lang="en">update this computer</span><span lang="zh">更新这台电脑</span></span></p>
             </div>
           </div>
         </div>
@@ -425,11 +504,14 @@
             <h3>Chezmate</h3>
             <span class="card-badges"><span class="lang" data-lang="rust">Rust</span><span class="stars" data-repo="chezmate"></span></span>
           </div>
-          <p class="card-desc">chezmoi 的桌面伴侣，让几台电脑上的配置文件保持一致。每个文件只有一种状态，一个「同步」按钮；命令行输出 JSON，自带 MCP 服务。</p>
+          <p class="card-desc">
+            <span lang="en">A desktop companion for chezmoi that keeps dotfiles in sync across your computers. Each file has exactly one state and there is one Sync button; the CLI speaks JSON and ships an MCP server.</span>
+            <span lang="zh">chezmoi 的桌面伴侣，让几台电脑上的配置文件保持一致。每个文件只有一种状态，一个「同步」按钮；命令行输出 JSON，自带 MCP 服务。</span>
+          </p>
           <ul class="chips">
-            <li>GPUI</li><li>CLI + MCP</li><li>自带 chezmoi</li><li>中文 / English</li>
+            <li>GPUI</li><li>CLI + MCP</li><li><span lang="en">Bundles chezmoi</span><span lang="zh">自带 chezmoi</span></li><li>English / 中文</li>
           </ul>
-          <p class="card-note">所有操作都调用你机器上真实的 chezmoi 和 git</p>
+          <p class="card-note"><span lang="en">Every action runs the real chezmoi and git on your machine</span><span lang="zh">所有操作都调用你机器上真实的 chezmoi 和 git</span></p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
@@ -440,8 +522,8 @@
   <!-- ───────────────────────── games ───────────────────────── -->
   <section id="games" class="section">
     <div class="section-head reveal">
-      <h2>小游戏</h2>
-      <p>浏览器里直接玩，电脑和手机都行</p>
+      <h2><span lang="en">Games</span><span lang="zh">小游戏</span></h2>
+      <p><span lang="en">Play right in the browser, on a computer or a phone (the games are in Chinese)</span><span lang="zh">浏览器里直接玩，电脑和手机都行</span></p>
     </div>
 
     <div class="bento">
@@ -452,12 +534,15 @@
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3>料理之神</h3>
+            <h3><span lang="en">Cooking God</span><span lang="zh">料理之神</span></h3>
             <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="cooking-god"></span></span>
           </div>
-          <p class="card-desc">挑食材、排好下锅顺序、让厨具连锁乘算，把一盘家常小炒炒到几百万分。Roguelike 卡牌构筑，9 关 3 个 Boss，打完还有无尽模式。</p>
+          <p class="card-desc">
+            <span lang="en">Pick ingredients, order them into the wok and chain your cookware's multipliers until a simple stir-fry scores millions. A roguelike deckbuilder: 9 stages, 3 bosses, then endless mode.</span>
+            <span lang="zh">挑食材、排好下锅顺序、让厨具连锁乘算，把一盘家常小炒炒到几百万分。Roguelike 卡牌构筑，9 关 3 个 Boss，打完还有无尽模式。</span>
+          </p>
           <ul class="chips">
-            <li>30 种食材</li><li>23 件厨具</li><li>进度存在本地</li>
+            <li><span lang="en">30 ingredients</span><span lang="zh">30 种食材</span></li><li><span lang="en">23 utensils</span><span lang="zh">23 件厨具</span></li><li><span lang="en">Saves locally</span><span lang="zh">进度存在本地</span></li>
           </ul>
           <p class="card-note">cooking-god.vercel.app</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
@@ -470,12 +555,15 @@
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3>流量之王</h3>
+            <h3><span lang="en">Viral King</span><span lang="zh">流量之王</span></h3>
             <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="viral-king"></span></span>
           </div>
-          <p class="card-desc">像素风短视频博主模拟器：拼内容卡发视频，靠流量神器连乘倍率，把播放量从几百滚到万亿。像素画和 8-bit 音乐全是代码生成的。</p>
+          <p class="card-desc">
+            <span lang="en">A pixel-art short-video creator sim: combine content cards into videos and stack viral artifacts to multiply views from hundreds to trillions. The pixel art and 8-bit music are all generated in code.</span>
+            <span lang="zh">像素风短视频博主模拟器：拼内容卡发视频，靠流量神器连乘倍率，把播放量从几百滚到万亿。像素画和 8-bit 音乐全是代码生成的。</span>
+          </p>
           <ul class="chips">
-            <li>22 种视频类型</li><li>28 个流量神器</li><li>种子可复现</li>
+            <li><span lang="en">22 video types</span><span lang="zh">22 种视频类型</span></li><li><span lang="en">28 artifacts</span><span lang="zh">28 个流量神器</span></li><li><span lang="en">Seeded runs</span><span lang="zh">种子可复现</span></li>
           </ul>
           <p class="card-note">viral-king.vercel.app</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
@@ -488,14 +576,59 @@
         </div>
         <div class="app-body">
           <div class="card-top">
-            <h3>人生游戏</h3>
+            <h3><span lang="en">LifeGame</span><span lang="zh">人生游戏</span></h3>
             <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="lifegame"></span></span>
           </div>
-          <p class="card-desc">几百个 bot 活在一个照着 1980–2060 年真实历史走的世界里，大模型在高考、下岗、买房这些人生节点替每个人做抉择。你可以接管任何人的人生，或者从一个选择分叉出平行人生。</p>
+          <p class="card-desc">
+            <span lang="en">Hundreds of bots live in a world that follows real history from 1980 to 2060, and a language model makes each one's choices at life's turning points: exams, layoffs, buying a home. Take over anyone's life, or fork a parallel life from one choice.</span>
+            <span lang="zh">几百个 bot 活在一个照着 1980–2060 年真实历史走的世界里，大模型在高考、下岗、买房这些人生节点替每个人做抉择。你可以接管任何人的人生，或者从一个选择分叉出平行人生。</span>
+          </p>
           <ul class="chips">
-            <li>长河 / 众生相</li><li>分叉平行人生</li><li>不填密钥也能玩</li>
+            <li><span lang="en">River / crowd views</span><span lang="zh">长河 / 众生相</span></li><li><span lang="en">Fork a life</span><span lang="zh">分叉平行人生</span></li><li><span lang="en">Plays without an API key</span><span lang="zh">不填密钥也能玩</span></li>
           </ul>
           <p class="card-note">lifegame-roan.vercel.app</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-6 c-game c-vim reveal" style="--i:3" href="https://vim-dopa.vercel.app" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/vim-dopa.webp" width="1000" height="625" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3><span lang="en">Vim Dopa</span><span lang="zh">Vim 多巴闯关</span></h3>
+            <span class="card-badges"><span class="lang" data-lang="javascript">JavaScript</span><span class="stars" data-repo="vim-dopa"></span></span>
+          </div>
+          <p class="card-desc">
+            <span lang="en">Learn Vim with real keystrokes: every level is a small editing task. Each right step adds a layer to the music and more life to the screen. No game over, and a hint whenever you're stuck; beat the reference solution's keystroke count for three stars.</span>
+            <span lang="zh">用真实 Vim 按键闯关：每一关是一个小编辑任务，按对一步，音乐多一层，画面更热闹。没有 Game Over，卡住了随时看提示；按键数不超过参考解拿 3 星。</span>
+          </p>
+          <ul class="chips">
+            <li><span lang="en">14 chapters · 79 levels</span><span lang="zh">14 章 79 关</span></li><li><span lang="en">Skill-tree map</span><span lang="zh">技能树地图</span></li><li><span lang="en">Text objects · :s · :g</span><span lang="zh">文本对象 · :s · :g</span></li>
+          </ul>
+          <p class="card-note">vim-dopa.vercel.app</p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-6 c-game c-spell reveal" style="--i:4" href="https://hi-spell.vercel.app" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" src="assets/img/hi-spell.webp" width="1000" height="525" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3><span lang="en">Hi Spell</span><span lang="zh">嗨拼四级</span></h3>
+            <span class="card-badges"><span class="lang" data-lang="html">HTML</span><span class="stars" data-repo="hi-spell"></span></span>
+          </div>
+          <p class="card-desc">
+            <span lang="en">Years after graduating, can you still spell the CET-4 words? Hear the word, see its Chinese meaning, spell it letter by letter, checked on the spot. A daily 10-word challenge everyone shares, scored out of 710, and a 60-second sprint to send to friends.</span>
+            <span lang="zh">毕业这么多年，你还拼得出四级单词吗？听发音、看释义，一个字母一个字母地拼，当场判对错。每日 10 词所有人同一套题，满分 710、425 过线；还有 60 秒冲刺，发给朋友比一比。</span>
+          </p>
+          <ul class="chips">
+            <li><span lang="en">Daily challenge</span><span lang="zh">今日挑战</span></li><li><span lang="en">60-second sprint</span><span lang="zh">60 秒冲刺</span></li><li><span lang="en">Shareable result card</span><span lang="zh">成绩报告单</span></li>
+          </ul>
+          <p class="card-note">hi-spell.vercel.app</p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
@@ -506,13 +639,35 @@
   <!-- ───────────────────────── plugins ───────────────────────── -->
   <section id="plugins" class="section">
     <div class="section-head reveal">
-      <h2>插件</h2>
-      <p>给每天在用的工具加点东西</p>
+      <h2><span lang="en">Plugins</span><span lang="zh">插件</span></h2>
+      <p><span lang="en">Small additions to the tools I use every day</span><span lang="zh">给每天在用的工具加点东西</span></p>
     </div>
 
     <div class="bento">
 
-      <a class="card app w-7 c-bots reveal" style="--i:0" href="https://github.com/kadaliao/dsh-bots" target="_blank" rel="noopener">
+      <a class="card app w-12 wide c-fin reveal" style="--i:0" href="https://github.com/kadaliao/dsh-finance" target="_blank" rel="noopener">
+        <div class="shot" aria-hidden="true">
+          <img class="main" lang="en" src="assets/img/finance-en.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+          <img class="main" lang="zh" src="assets/img/finance-zh.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="app-body">
+          <div class="card-top">
+            <h3><span lang="en">Finance</span><span lang="zh">金融 <span class="h3-en">Finance</span></span></h3>
+            <span class="card-badges"><span class="lang" data-lang="javascript">JavaScript</span><span class="stars" data-repo="dsh-finance"></span></span>
+          </div>
+          <p class="card-desc">
+            <span lang="en">An open-source take on Claude for Financial Services, running on DeepSeek Harness: 62 professional workflows (comps, DCF, LBO, earnings notes, IC memos…) on live A-share, Hong Kong and US data and your own Longbridge account. Pick a workflow, name a company, press ⌘↵; you get Excel models with formulas, Word and PPT.</span>
+            <span lang="zh">开源版 Claude for Financial Services，跑在 DeepSeek Harness 上：62 个专业金融工作流（可比公司、DCF、LBO、财报点评、投委会备忘录……），接上 A 股、港股、美股的公开数据和你自己的长桥证券账户。选一个工作流，填公司，按 ⌘↵，交出带公式的 Excel、Word 和 PPT。</span>
+          </p>
+          <ul class="chips">
+            <li><span lang="en">48 skills + 10 agents from Anthropic</span><span lang="zh">Anthropic 的 48 个技能和 10 个智能体</span></li><li><span lang="en">Filings read page by page</span><span lang="zh">公告原文按页读</span></li><li><span lang="en">China macro</span><span lang="zh">中国宏观</span></li><li><span lang="en">Read-only, never trades</span><span lang="zh">只读，从不下单</span></li><li>English / 中文</li>
+          </ul>
+          <p class="card-note">@kadaliao/dsh-finance · <span lang="en">install from the dsh-plugins market</span><span lang="zh">从 dsh-plugins 插件市场装</span></p>
+          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card app w-7 c-bots reveal" style="--i:1" href="https://github.com/kadaliao/dsh-bots" target="_blank" rel="noopener">
         <div class="shot" aria-hidden="true">
           <img class="main" src="assets/img/dsh-bots-teams.webp" width="1200" height="834" alt="" loading="lazy" decoding="async">
         </div>
@@ -521,42 +676,51 @@
             <h3>Bots</h3>
             <span class="card-badges"><span class="lang" data-lang="javascript">JavaScript</span><span class="stars" data-repo="dsh-bots"></span></span>
           </div>
-          <p class="card-desc">DeepSeek Harness 里的 Grok 式 bot 团队：一键雇一支现成团队（一人公司、研发小队、内容工作室、研究台），每个 bot 有自己的人设、模型、技能和记忆，调度员拆活分派，看板跟进每件事。</p>
+          <p class="card-desc">
+            <span lang="en">Grok-style bot teams in DeepSeek Harness: hire a ready-made team in one click (a one-person company, a dev squad, a content studio, a research desk). Each bot has its own persona, model, skills and memory; a dispatcher splits the work and a board follows every item.</span>
+            <span lang="zh">DeepSeek Harness 里的 Grok 式 bot 团队：一键雇一支现成团队（一人公司、研发小队、内容工作室、研究台），每个 bot 有自己的人设、模型、技能和记忆，调度员拆活分派，看板跟进每件事。</span>
+          </p>
           <ul class="chips">
-            <li>一键雇用团队</li><li>调度员分派</li><li>看板与项目</li><li>飞书 / Telegram / Slack / Discord</li>
+            <li><span lang="en">One-click teams</span><span lang="zh">一键雇用团队</span></li><li><span lang="en">Dispatcher</span><span lang="zh">调度员分派</span></li><li><span lang="en">Boards & projects</span><span lang="zh">看板与项目</span></li><li><span lang="en">Team-wide apps</span><span lang="zh">团队共用应用</span></li><li>Feishu / Telegram / Slack / Discord</li>
           </ul>
-          <p class="card-note">@kadaliao/dsh-bots · 从 dsh-plugins 插件市场装</p>
+          <p class="card-note">@kadaliao/dsh-bots · <span lang="en">install from the dsh-plugins market</span><span lang="zh">从 dsh-plugins 插件市场装</span></p>
           <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
         </div>
       </a>
 
-      <div class="card w-5 c-plugin c-dsh reveal" style="--i:1">
+      <div class="card w-5 c-plugin c-dsh reveal" style="--i:2">
         <div class="card-top">
           <h3><a class="card-link" href="https://github.com/kadaliao/dsh-plugins" target="_blank" rel="noopener">dsh-plugins</a></h3>
           <span class="card-badges"><span class="lang" data-lang="javascript">JavaScript</span><span class="stars" data-repo="dsh-plugins"></span></span>
         </div>
-        <p class="card-desc">DeepSeek Harness 的插件市场。每个插件有自己的仓库，在 Harness 里加上这个市场，就能一个个装。</p>
+        <p class="card-desc">
+          <span lang="en">A plugin market for DeepSeek Harness. Each plugin has its own repo; add this market in Harness and install them one by one.</span>
+          <span lang="zh">DeepSeek Harness 的插件市场。每个插件有自己的仓库，在 Harness 里加上这个市场，就能一个个装。</span>
+        </p>
         <ul class="sub-list">
-          <li><a href="https://github.com/kadaliao/dsh-images" target="_blank" rel="noopener" data-label="dsh-images"><b>Images</b><span>对话里出图，画过的都收进图库</span></a></li>
-          <li><a href="https://github.com/kadaliao/dsh-atlas" target="_blank" rel="noopener" data-label="dsh-atlas 足迹"><b>足迹</b><span>照片图库放到一颗能放大到街道的地球上</span></a></li>
-          <li><a href="https://github.com/kadaliao/dsh-archify" target="_blank" rel="noopener" data-label="dsh-archify"><b>Archify</b><span>对话里出能交互的图解，从代码画架构</span></a></li>
-          <li><a href="https://github.com/kadaliao/dsh-prompt-en" target="_blank" rel="noopener" data-label="dsh-prompt-en"><b>Prompt EN</b><span>每句 prompt 下面垫一行英文，教过的进生词本</span></a></li>
+          <li><a href="https://github.com/kadaliao/dsh-images" target="_blank" rel="noopener" data-label="dsh-images"><b>Images</b><span><span lang="en">Draw in the chat from 191 recipes or the community's</span><span lang="zh">对话里出图，191 个内置玩法，还有社区分享的</span></span></a></li>
+          <li><a href="https://github.com/kadaliao/dsh-atlas" target="_blank" rel="noopener" data-label="dsh-atlas"><b><span lang="en">Atlas</span><span lang="zh">足迹</span></b><span><span lang="en">Your photo library on a globe you can zoom down to the street</span><span lang="zh">照片图库放到一颗能放大到街道的地球上</span></span></a></li>
+          <li><a href="https://github.com/kadaliao/dsh-archify" target="_blank" rel="noopener" data-label="dsh-archify"><b>Archify</b><span><span lang="en">Interactive diagrams in the chat, architecture drawn from code</span><span lang="zh">对话里出能交互的图解，从代码画架构</span></span></a></li>
+          <li><a href="https://github.com/kadaliao/dsh-prompt-en" target="_blank" rel="noopener" data-label="dsh-prompt-en"><b>Prompt EN</b><span><span lang="en">English under every prompt, and a vocabulary book</span><span lang="zh">每句 prompt 下面垫一行英文，教过的进生词本</span></span></a></li>
         </ul>
         <button class="mk-cmd copy-btn" data-copy="https://raw.githubusercontent.com/kadaliao/dsh-plugins/main/marketplace.json">
-          <span class="mk-label">在 Discover → Sources 里加上这个市场</span>
+          <span class="mk-label"><span lang="en">Add this market under Discover → Sources</span><span lang="zh">在 Discover → Sources 里加上这个市场</span></span>
           <span class="mk-url">…/kadaliao/dsh-plugins/main/marketplace.json</span>
-          <span class="copy-state" data-idle="复制" data-done="已复制 ✓">复制</span>
+          <span class="copy-state"></span>
         </button>
-        <p class="card-note">需要 DeepSeek Harness 0.2 · 也能直接贴包名 @kadaliao/dsh-*</p>
+        <p class="card-note"><span lang="en">Needs DeepSeek Harness 0.2 · or paste a package name @kadaliao/dsh-*</span><span lang="zh">需要 DeepSeek Harness 0.2 · 也能直接贴包名 @kadaliao/dsh-*</span></p>
         <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
       </div>
 
-      <a class="card w-6 c-plugin reveal" style="--i:2" href="https://github.com/kadaliao/claude-mods" target="_blank" rel="noopener">
+      <a class="card w-6 c-plugin reveal" style="--i:3" href="https://github.com/kadaliao/claude-mods" target="_blank" rel="noopener">
         <div class="card-top">
           <h3>claude-mods</h3>
           <span class="card-badges"><span class="lang" data-lang="typescript">TypeScript</span><span class="stars" data-repo="claude-mods"></span></span>
         </div>
-        <p class="card-desc">用 function hook 改掉 Claude Code 自己的界面和行为，每个 mod 单独安装。新来的 peek 把 Claude 看过的图画在对话里，open-file 点一下回复里的路径就在旁边打开。</p>
+        <p class="card-desc">
+          <span lang="en">Function-hook mods that change Claude Code's own interface and behaviour, each installed on its own. peek draws the images Claude looked at right in the conversation; open-file opens a path from a reply in a side pane with one click.</span>
+          <span lang="zh">用 function hook 改掉 Claude Code 自己的界面和行为，每个 mod 单独安装。peek 把 Claude 看过的图画在对话里，open-file 点一下回复里的路径就在旁边打开。</span>
+        </p>
         <div class="card-visual v-statusline" aria-hidden="true">
           <p class="sl-row"><span>opus</span><span>~/work</span><span>main</span><span class="ok">ctx 41%</span></p>
           <p class="sl-row dim"><span>in 12.4k</span><span>out 3.1k</span><span>cache 87%</span><span class="ok">42 tok/s</span><span>TTFT 0.6s</span></p>
@@ -567,12 +731,15 @@
         <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></span>
       </a>
 
-      <a class="card w-6 c-plugin reveal" style="--i:3" href="https://github.com/kadaliao/herdr-plugins" target="_blank" rel="noopener">
+      <a class="card w-6 c-plugin reveal" style="--i:4" href="https://github.com/kadaliao/herdr-plugins" target="_blank" rel="noopener">
         <div class="card-top">
           <h3>herdr-plugins</h3>
           <span class="card-badges"><span class="lang" data-lang="python">Python</span><span class="stars" data-repo="herdr-plugins"></span></span>
         </div>
-        <p class="card-desc">Herdr 的侧边栏和标签栏插件：给工作区和 agent 编号，快捷键有了看得见的目标；auto-name 隔几分钟按当前的活给它们起名，你自己起的名字不动；还有状态栏和 yazi 文件管理器。</p>
+        <p class="card-desc">
+          <span lang="en">Sidebar and tab-bar plugins for Herdr: numbers on workspaces and agents give your shortcuts visible targets; auto-name renames them every few minutes after what they're doing, and leaves names you gave alone; plus a status bar and the yazi file manager.</span>
+          <span lang="zh">Herdr 的侧边栏和标签栏插件：给工作区和 agent 编号，快捷键有了看得见的目标；auto-name 隔几分钟按当前的活给它们起名，你自己起的名字不动；还有状态栏和 yazi 文件管理器。</span>
+        </p>
         <div class="card-visual v-side" aria-hidden="true">
           <p><b>1</b> workspace <span class="dim">api</span></p>
           <p><b>2</b> workspace <span class="dim">site</span></p>
@@ -586,74 +753,104 @@
 
     </div>
 
-    <p class="more reveal">其他仓库（教程工程、ESP32 桌面小屏、更多浏览器小游戏）<a href="https://github.com/kadaliao?tab=repositories" target="_blank" rel="noopener">在 GitHub 上看全部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></a></p>
+    <p class="more reveal"><span lang="en">Other repos (tutorial projects, ESP32 desk displays, more browser games)</span><span lang="zh">其他仓库（教程工程、ESP32 桌面小屏、更多浏览器小游戏）</span><a href="https://github.com/kadaliao?tab=repositories" target="_blank" rel="noopener"><span lang="en">See them all on GitHub</span><span lang="zh">在 GitHub 上看全部</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M17 7H9m8 0v8"/></svg></a></p>
   </section>
 
   <!-- ───────────────────────── recent ───────────────────────── -->
   <section id="recent" class="section">
     <div class="section-head reveal">
-      <h2>最近发布</h2>
-      <p>2026 年 11 月 · 来自各仓库的 Releases</p>
+      <h2><span lang="en">Recent releases</span><span lang="zh">最近发布</span></h2>
+      <p><span lang="en">Nov 26 – Dec 6, 2026 · from each repo's Releases</span><span lang="zh">2026 年 11 月 26 日 – 12 月 6 日 · 来自各仓库的 Releases</span></p>
     </div>
     <ol class="now-list">
       <li class="reveal" style="--i:0">
-        <a href="https://github.com/kadaliao/exit/releases/tag/v0.1.0" target="_blank" rel="noopener">
-          <span class="now-tag">Exit</span>
-          <span class="now-text"><span>第一版：窗口关闭、打开、最小化时在原地播放 GPU 动画，内置 14 个特效；说一句话，Claude 就能写一个新的。</span><span class="now-meta">v0.1.0 · 11 月 26 日</span></span>
+        <a href="https://github.com/kadaliao/kaixinguo/releases/tag/v0.10.0" target="_blank" rel="noopener">
+          <span class="now-tag"><span lang="en">Kaixinguo</span><span lang="zh">开心果</span></span>
+          <span class="now-text">
+            <span><span lang="en">Hide shows you don't want to see, bigger danmaku; on Android, a touch lock, prev/next buttons and adjustable danmaku speed, plus full-screen on tablets and TVs; iPhone can fill the screen; an experimental Windows build.</span><span lang="zh">右键屏蔽不想看的剧，弹幕字号可调；Android 加了防误触锁、上一集 / 下一集按钮和弹幕速度，平板和电视能全屏看；iPhone 能铺满屏幕；还有 Windows 试验版。</span></span>
+            <span class="now-meta">Mac 0.8 – 0.10 · Android 0.9 – 0.11 · iOS 0.10 · <span lang="en">Nov 28 – Dec 6</span><span lang="zh">11 月 28 日 – 12 月 6 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:1">
-        <a href="https://github.com/kadaliao/kaixinguo-android/releases/tag/v0.8.0" target="_blank" rel="noopener">
-          <span class="now-tag">开心果</span>
-          <span class="now-text"><span>能在电视上看了：iOS 版带上了 Apple TV，Android 同一个 APK 装到电视和盒子上；手机能投屏（AirPlay / DLNA），三个平台都有弹幕。</span><span class="now-meta">iOS 0.9.2 · Android 0.8.0 · Mac 0.7.2 · 11 月 17–25 日</span></span>
+        <a href="https://github.com/kadaliao/dsh-finance" target="_blank" rel="noopener">
+          <span class="now-tag"><span lang="en">Finance</span><span lang="zh">金融</span></span>
+          <span class="now-text">
+            <span><span lang="en">New: Claude for Financial Services on DeepSeek Harness. 62 workflows in Chinese and English, each a form you fill in, on A-share, Hong Kong and US data and a read-only Longbridge account.</span><span lang="zh">新插件：把 Claude for Financial Services 搬到 DeepSeek Harness。62 个中英双语工作流，填表就开工，接 A 股、港股、美股数据和只读的长桥账户。</span></span>
+            <span class="now-meta">0.1 – 0.2.2 · npm · <span lang="en">Dec 5 – 6</span><span lang="zh">12 月 5 – 6 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:2">
-        <a href="https://github.com/kadaliao/islander/releases/tag/v0.2.11" target="_blank" rel="noopener">
-          <span class="now-tag">岛民</span>
-          <span class="now-text"><span>在岛上右键点图标和在菜单栏里一样了，QQ 这类 App 的右键菜单直接在岛上弹出；CC Switch 这类 Tauri 应用也点得开。</span><span class="now-meta">0.2.10 – 0.2.11 · 11 月 25 日</span></span>
+        <a href="https://github.com/kadaliao/open-super-agent/releases/tag/v0.30.0" target="_blank" rel="noopener">
+          <span class="now-tag">Open Super Agent</span>
+          <span class="now-text">
+            <span><span lang="en">Tasks you can talk to mid-way, that stop to ask and survive restarts; a request board; memory that tidies itself each night; a fresh UI; and an app market with Open Artifact for slides, designs and sheets.</span><span lang="zh">任务能中途补一句、会停下来问你、重启也不丢；多了需求看板；记忆每天夜里自己整理；界面翻新；应用市场加上 Open Artifact，让 Bot 做幻灯片、设计稿和表格。</span></span>
+            <span class="now-meta">v0.28 – v0.30 · <span lang="en">Nov 27 – Dec 4</span><span lang="zh">11 月 27 日 – 12 月 4 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:3">
-        <a href="https://github.com/kadaliao/notchfax/releases/tag/v0.4.0" target="_blank" rel="noopener">
-          <span class="now-tag">Notchfax</span>
-          <span class="now-text"><span>每天到点从刘海里打一张「今日 AI 花费」小票；照片也能和小票一样拽下来扔掉。</span><span class="now-meta">0.4.0 · 11 月 25 日</span></span>
+        <a href="https://github.com/kadaliao/opentodo/releases" target="_blank" rel="noopener">
+          <span class="now-tag">OpenTodo</span>
+          <span class="now-text">
+            <span><span lang="en">First releases of the native Mac app, signed and notarized. Focus, habits, countdowns and the matrix can each be switched off; “Plan my day” now schedules locally by fixed rules, instantly and the same every time.</span><span lang="zh">原生 macOS 版的第一批发布，签名并经过公证。专注、习惯、倒数日、四象限可以单独开关；「帮我排一下」改成在本机按规则排，马上出结果、每次一样。</span></span>
+            <span class="now-meta">0.1 – 0.7.2 · <span lang="en">Nov 27 – Dec 4</span><span lang="zh">11 月 27 日 – 12 月 4 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:4">
         <a href="https://github.com/kadaliao/dsh-bots" target="_blank" rel="noopener">
           <span class="now-tag">Bots</span>
-          <span class="now-text"><span>一键雇一支 bot 团队：调度员拆活分派，看板跟进每件事，在飞书、Telegram 里也能派活。</span><span class="now-meta">0.17.6 · npm · 11 月 25 日</span></span>
+          <span class="now-text">
+            <span><span lang="en">Apps belong to the team now: add one once, then connect it to the bots that use it. Files a bot hands over show up as cards; scheduled work can approve its own tool calls.</span><span lang="zh">应用归整个团队：添加一次，再连给用得上的 Bot。Bot 交出的文件显示成卡片；定时任务可以自动通过工具审批。</span></span>
+            <span class="now-meta">0.20 – 0.23 · npm · <span lang="en">Nov 27 – Dec 3</span><span lang="zh">11 月 27 日 – 12 月 3 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:5">
-        <a href="https://github.com/kadaliao/open-super-agent/releases/tag/v0.27.0" target="_blank" rel="noopener">
-          <span class="now-tag">Open Super Agent</span>
-          <span class="now-text"><span>服务换成 Rust，桌面 App 不再带 Python；文档换成 Open Agent Docs，选中一段 @ 某个 Bot，它就来改。</span><span class="now-meta">v0.25 – v0.27 · 11 月 20–23 日</span></span>
+        <a href="https://github.com/kadaliao/dsh-images" target="_blank" rel="noopener">
+          <span class="now-tag">Images</span>
+          <span class="now-text">
+            <span><span lang="en">Recipes: 191 built-in prompt templates with blanks to fill, your own, and a community board where people share them and vote with 👍.</span><span lang="zh">玩法：191 个内置的提示词模板，填空就能画；自己的也能存，还能分享到社区，大家用 👍 投票。</span></span>
+            <span class="now-meta">0.6 – 0.11 · npm · <span lang="en">Nov 26 – Dec 3</span><span lang="zh">11 月 26 日 – 12 月 3 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:6">
-        <a href="https://github.com/kadaliao/suck-my-disk/releases/tag/v0.10.0" target="_blank" rel="noopener">
-          <span class="now-tag">SuckMyDisk</span>
-          <span class="now-text"><span>能卸载应用或只清它的缓存，新增大文件和浏览器隐私清理；清理前把勾选的东西列出来再确认，Homebrew 一行装好。</span><span class="now-meta">0.5 – 0.10 · 11 月 8–23 日</span></span>
+        <a href="https://github.com/kadaliao/exit/releases/tag/v0.4.4" target="_blank" rel="noopener">
+          <span class="now-tag">Exit</span>
+          <span class="now-text">
+            <span><span lang="en">Write effects with any AI service; an effect market to install and share effects, submitted in one click; and Exit now updates itself.</span><span lang="zh">任意 AI 服务都能写特效；有了特效市场，装别人的、一键投自己的；Exit 也会自己更新了。</span></span>
+            <span class="now-meta">0.2 – 0.4.4 · <span lang="en">Nov 26 – 28</span><span lang="zh">11 月 26 – 28 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:7">
-        <a href="https://github.com/kadaliao/open-agent-docs/releases" target="_blank" rel="noopener">
-          <span class="now-tag">Open Agent Docs</span>
-          <span class="now-text"><span>第一个正式版：Rust 写的单个程序，网页打包在里面；Python、Go、Rust、JS/TS 四种语言的 SDK，编辑器能嵌进别的网页。</span><span class="now-meta">v0.1 – v0.4 · 11 月 20–23 日</span></span>
+        <a href="https://github.com/kadaliao/sessift/releases/tag/v0.4.0" target="_blank" rel="noopener">
+          <span class="now-tag">sessift</span>
+          <span class="now-text">
+            <span><span lang="en">Newest messages first, so you see where a session left off; lists show the title the agent gave each session; Claude Code's recaps are marked and searchable.</span><span lang="zh">预览和全文最新的消息在前，先看到做到哪一步；列表显示 agent 起的标题；Claude Code 的回顾单独标出来，也能只搜它。</span></span>
+            <span class="now-meta">v0.4.0 · <span lang="en">Nov 26</span><span lang="zh">11 月 26 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:8">
-        <a href="https://github.com/kadaliao/viral-king/releases/tag/v1.0.0" target="_blank" rel="noopener">
-          <span class="now-tag">流量之王</span>
-          <span class="now-text"><span>第一个正式版：9 关、22 种视频类型、28 个流量神器，自动存档，同一个种子整局可以复现。</span><span class="now-meta">v1.0.0 · 11 月 22 日</span></span>
+        <a href="https://github.com/kadaliao/claude-mods/releases/tag/peek-v0.6.0" target="_blank" rel="noopener">
+          <span class="now-tag">peek</span>
+          <span class="now-text">
+            <span><span lang="en">Keeps Herdr smooth: inside a Herdr pane, a picture is drawn only when you ask for it.</span><span lang="zh">在 Herdr 里不再卡：Herdr 窗格里的图片默认收起，点「显示」才画出来。</span></span>
+            <span class="now-meta">peek 0.6.0 · <span lang="en">Nov 29</span><span lang="zh">11 月 29 日</span></span>
+          </span>
         </a>
       </li>
       <li class="reveal" style="--i:9">
-        <a href="https://github.com/kadaliao/quickedit/releases/tag/v0.6.0" target="_blank" rel="noopener">
-          <span class="now-tag">QuickEdit</span>
-          <span class="now-text"><span>⌘P 打印、导出 PDF：代码带行号和高亮，Markdown 按预览的样式排版，PDF 里的中文能复制和搜索。</span><span class="now-meta">0.6.0 · 11 月 19 日</span></span>
+        <a href="https://github.com/kadaliao/suck-my-disk/releases/tag/v0.10.2" target="_blank" rel="noopener">
+          <span class="now-tag">SuckMyDisk</span>
+          <span class="now-text">
+            <span><span lang="en">Can hide its Dock icon while all windows are minimized; cleaning the bun cache works from an app opened in Finder and double-checks the folder first.</span><span lang="zh">窗口都最小化后可以收起 Dock 图标；从访达打开时也能清 bun 缓存，清之前会再核对一遍目录。</span></span>
+            <span class="now-meta">0.10.1 – 0.10.2 · <span lang="en">Nov 29 – 30</span><span lang="zh">11 月 29 – 30 日</span></span>
+          </span>
         </a>
       </li>
     </ol>
@@ -663,26 +860,29 @@
   <section id="about" class="section">
     <div class="about-grid">
       <div class="about-text reveal">
-        <h2>关于</h2>
-        <p>我是 Kada Liao，一名开发者，喜欢做让生活更轻松的工具。从知识管理到交易自动化，乐于尝试各种技术栈，解决真实世界的问题。</p>
+        <h2><span lang="en">About</span><span lang="zh">关于</span></h2>
+        <p>
+          <span lang="en">I'm Kada Liao, a developer who likes building tools that make life easier. From knowledge management to trading automation, I enjoy trying different tech stacks to solve real-world problems.</span>
+          <span lang="zh">我是 Kada Liao，一名开发者，喜欢做让生活更轻松的工具。从知识管理到交易自动化，乐于尝试各种技术栈，解决真实世界的问题。</span>
+        </p>
         <dl class="about-facts">
-          <div><dt>在做</dt><dd>AI 工具和自动化</dd></div>
-          <div><dt>在学</dt><dd>Rust、Swift 和现代 Web 技术</dd></div>
-          <div><dt>关心</dt><dd>知识管理、效率工具和金融科技</dd></div>
-          <div><dt>在</dt><dd>中国北京</dd></div>
+          <div><dt><span lang="en">Working on</span><span lang="zh">在做</span></dt><dd><span lang="en">AI tools and automation</span><span lang="zh">AI 工具和自动化</span></dd></div>
+          <div><dt><span lang="en">Learning</span><span lang="zh">在学</span></dt><dd><span lang="en">Rust, Swift and the modern web</span><span lang="zh">Rust、Swift 和现代 Web 技术</span></dd></div>
+          <div><dt><span lang="en">Into</span><span lang="zh">关心</span></dt><dd><span lang="en">Knowledge management, productivity tools and fintech</span><span lang="zh">知识管理、效率工具和金融科技</span></dd></div>
+          <div><dt><span lang="en">Based in</span><span lang="zh">在</span></dt><dd><span lang="en">Beijing, China</span><span lang="zh">中国北京</span></dd></div>
         </dl>
-        <p>有意思的项目想一起做，欢迎来找我。</p>
+        <p><span lang="en">Got an interesting project to build together? Get in touch.</span><span lang="zh">有意思的项目想一起做，欢迎来找我。</span></p>
       </div>
       <div class="about-skills reveal" style="--i:1">
-        <h3>语言</h3>
+        <h3><span lang="en">Languages</span><span lang="zh">语言</span></h3>
         <ul class="chips chips-lg">
           <li>Python</li><li>Rust</li><li>TypeScript</li><li>JavaScript</li><li>Swift</li><li>Lua</li>
         </ul>
-        <h3>工具</h3>
+        <h3><span lang="en">Tools</span><span lang="zh">工具</span></h3>
         <ul class="chips chips-lg">
           <li>Git</li><li>Node.js</li><li>Docker</li><li>VS Code</li>
         </ul>
-        <h3>在这些地方</h3>
+        <h3><span lang="en">Find me</span><span lang="zh">在这些地方</span></h3>
         <ul class="links">
           <li><a href="https://github.com/kadaliao" target="_blank" rel="noopener">GitHub <span class="dim">@kadaliao</span></a></li>
           <li><a href="https://github.com/kadaliao/homebrew-tap" target="_blank" rel="noopener">Homebrew tap <span class="dim">kadaliao/tap</span></a></li>
@@ -696,21 +896,21 @@
 <footer class="foot">
   <div class="foot-inner">
     <p class="foot-name">Kada Liao <span class="dim">· Better late than never.</span></p>
-    <p class="dim foot-meta">手写 HTML / CSS / JS，没有框架，没有构建步骤。</p>
+    <p class="dim foot-meta"><span lang="en">Hand-written HTML / CSS / JS. No framework, no build step.</span><span lang="zh">手写 HTML / CSS / JS，没有框架，没有构建步骤。</span></p>
     <div class="foot-links">
-      <button class="link-btn" id="palette-open-2">⌘K 搜索</button>
+      <button class="link-btn" id="palette-open-2"><span lang="en">⌘K Search</span><span lang="zh">⌘K 搜索</span></button>
       <a href="https://github.com/kadaliao" target="_blank" rel="noopener">GitHub</a>
-      <a href="#top">回到顶部 ↑</a>
+      <a href="#top"><span lang="en">Back to top ↑</span><span lang="zh">回到顶部 ↑</span></a>
     </div>
   </div>
 </footer>
 
 <div class="palette" id="palette" hidden>
   <div class="palette-backdrop" data-close></div>
-  <div class="palette-box" role="dialog" aria-modal="true" aria-label="命令面板">
-    <input id="palette-input" type="text" placeholder="搜索应用、游戏、插件、跳转…" autocomplete="off" spellcheck="false" aria-controls="palette-list">
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette" data-zh-label="命令面板">
+    <input id="palette-input" type="text" placeholder="Search apps, games, plugins, sections…" data-zh-placeholder="搜索应用、游戏、插件、跳转…" autocomplete="off" spellcheck="false" aria-controls="palette-list">
     <ul id="palette-list" role="listbox"></ul>
-    <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开 <kbd>esc</kbd> 关闭</p>
+    <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> <span lang="en">select</span><span lang="zh">选择</span> <kbd>↵</kbd> <span lang="en">open</span><span lang="zh">打开</span> <kbd>esc</kbd> <span lang="en">close</span><span lang="zh">关闭</span></p>
   </div>
 </div>
 

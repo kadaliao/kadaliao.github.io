@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    var l; try { l = localStorage.getItem('kada:lang'); } catch (e) {}
+    if (l !== 'zh') l = 'en';
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  })();
+</script>
 <title>404 — Kada Liao</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
@@ -30,10 +38,10 @@
 <div class="grain" aria-hidden="true"></div>
 <main class="nf">
   <code>HTTP 404</code>
-  <h1>这里没有页面</h1>
-  <p>这个地址没有内容。应用和插件都在主页上。</p>
+  <h1><span lang="en">Nothing here</span><span lang="zh">这里没有页面</span></h1>
+  <p><span lang="en">There is no page at this address. The apps and plugins are all on the home page.</span><span lang="zh">这个地址没有内容。应用和插件都在主页上。</span></p>
   <div class="cta">
-    <a class="btn btn-primary" href="/">回主页</a>
+    <a class="btn btn-primary" href="/"><span lang="en">Home</span><span lang="zh">回主页</span></a>
     <a class="btn btn-ghost" href="https://github.com/kadaliao" target="_blank" rel="noopener">GitHub</a>
   </div>
 </main>

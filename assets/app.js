@@ -10,6 +10,50 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  /* ── 中英双语 ──────────────────────────────────────────────
+     页面里每段文字写两份：<span lang="en"> 和 <span lang="zh">，CSS 按
+     <html data-lang> 只显示一份。<head> 里的小脚本已经先定好语言（默认英语）。
+     属性（aria-label、placeholder）写英文，中文放在 data-zh-label / data-zh-placeholder。 */
+  const root = document.documentElement;
+  let lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
+  const t = (en, zh) => (lang === 'zh' ? zh : en);
+  // 只取当前语言的文字（另一种语言的 span 去掉）
+  const text = (el) => {
+    if (!el) return '';
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll(`[lang]:not([lang="${lang}"])`).forEach((n) => n.remove());
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  };
+
+  const applyAttrs = () => {
+    $$('[data-zh-label]').forEach((el) => {
+      if (!el.dataset.enLabel) el.dataset.enLabel = el.getAttribute('aria-label') || '';
+      el.setAttribute('aria-label', t(el.dataset.enLabel, el.dataset.zhLabel));
+    });
+    $$('[data-zh-placeholder]').forEach((el) => {
+      if (!el.dataset.enPlaceholder) el.dataset.enPlaceholder = el.placeholder;
+      el.placeholder = t(el.dataset.enPlaceholder, el.dataset.zhPlaceholder);
+    });
+    $$('.copy-state').forEach((el) => {
+      if (!el.classList.contains('done')) el.textContent = t('copy', '复制');
+    });
+  };
+
+  const setLang = (next) => {
+    lang = next === 'zh' ? 'zh' : 'en';
+    root.dataset.lang = lang;
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    try { localStorage.setItem('kada:lang', lang); } catch {}
+    // 地址栏里的 ?lang= 跟着改，复制出去的链接打开就是这种语言
+    const url = new URL(location.href);
+    if (lang === 'zh') url.searchParams.set('lang', 'zh'); else url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+    applyAttrs();
+    paintRepos(repoMap);
+  };
+  applyAttrs();
+  $('#lang-toggle')?.addEventListener('click', () => setLang(lang === 'zh' ? 'en' : 'zh'));
+
   /* ── 导航落影 ───────────────────────────────────────────── */
   const nav = $('.nav');
   const onScroll = () => nav.classList.toggle('stuck', window.scrollY > 8);
@@ -71,18 +115,21 @@
     const then = new Date(iso).getTime();
     if (!then) return '';
     const mins = Math.round((Date.now() - then) / 60000);
-    if (mins < 60) return '刚刚';
+    if (mins < 60) return t('just now', '刚刚');
+    const unit = (n, en, zh) => t(`${n} ${en}${n === 1 ? '' : 's'} ago`, `${n} ${zh}前`);
     const hours = Math.round(mins / 60);
-    if (hours < 24) return `${hours} 小时前`;
+    if (hours < 24) return unit(hours, 'hour', '小时');
     const days = Math.round(hours / 24);
-    if (days < 31) return `${days} 天前`;
+    if (days < 31) return unit(days, 'day', '天');
     const months = Math.round(days / 30);
-    if (months < 12) return `${months} 个月前`;
-    return `${Math.round(months / 12)} 年前`;
+    if (months < 12) return unit(months, 'month', '个月');
+    return unit(Math.round(months / 12), 'year', '年');
   };
 
-  const paintRepos = (map) => {
+  let repoMap = null;
+  function paintRepos(map) {
     if (!map) return;
+    repoMap = map;
 
     // 星标：data-repo 可以写多个仓库（开心果三个平台），加起来
     $$('.stars[data-repo]').forEach((node) => {
@@ -90,7 +137,7 @@
         .reduce((sum, name) => sum + (map[name]?.stargazers_count || 0), 0);
       if (total > 0) {
         node.textContent = total;
-        node.title = `${total} 个星标`;
+        node.title = t(`${total} star${total === 1 ? '' : 's'}`, `${total} 个星标`);
       }
     });
 
@@ -102,12 +149,12 @@
         .sort((a, b) => new Date(map[b].pushed_at) - new Date(map[a].pushed_at))[0];
       if (newest) {
         const card = $(`.stars[data-repo~="${newest}"]`)?.closest('.card');
-        const label = card ? $('h3', card).textContent.replace(/\s+/g, ' ').trim() : newest;
+        const label = card ? text($('h3', card)) : newest;
         const ago = relative(map[newest].pushed_at);
         if (ago) last.textContent = `${label} · ${ago}`;
       }
     }
-  };
+  }
 
   const loadRepos = async () => {
     let cached = null;
@@ -170,11 +217,11 @@
         ta.remove();
       }
       if (label) {
-        label.textContent = label.dataset.done || '已复制';
+        label.textContent = t('copied ✓', '已复制 ✓');
         label.classList.add('done');
         setTimeout(() => {
-          label.textContent = label.dataset.idle || '复制';
           label.classList.remove('done');
+          label.textContent = t('copy', '复制');
         }, 1800);
       }
       toast(`$ ${text}`);
@@ -199,25 +246,29 @@
       const stars = $('.stars', card)?.textContent.trim();
       const href = card.getAttribute('href') || $('.card-link', card)?.getAttribute('href');
       return {
-        label: $('h3', card).textContent.replace(/\s+/g, ' ').trim(),
+        label: text($('h3', card)),
         meta: [$$('.lang', card).map((n) => n.textContent.trim()).join(' / '), stars && `${stars} ★`, hostOf(href)]
           .filter(Boolean).join(' · '),
         href,
         external: true,
-        desc: $('.card-desc', card)?.textContent.trim() || '',
+        // 两种语言的介绍都放进去：用中文也能搜到英文界面里的卡，反过来也一样
+        desc: $('.card-desc', card)?.textContent.replace(/\s+/g, ' ').trim() || '',
       };
     });
 
     // 卡片里的子链接：开心果的各平台仓库、dsh 插件市场里的各个插件
     $$('.plats a, .sub-list a').forEach((link) => {
-      items.push({ label: link.dataset.label || link.textContent.trim(), meta: hostOf(link.href), href: link.getAttribute('href'), external: true });
+      const label = (lang === 'zh' && link.dataset.labelZh) || link.dataset.label || text(link);
+      items.push({ label, desc: text(link), meta: hostOf(link.href), href: link.getAttribute('href'), external: true });
     });
 
-    [['Agent 工具', '#agents'], ['应用', '#apps'], ['小游戏', '#games'], ['插件', '#plugins'], ['最近发布', '#recent'], ['关于', '#about']].forEach(([label, href]) => {
-      items.push({ label, meta: '页面内', href, external: false });
+    ['#agents', '#apps', '#games', '#plugins', '#recent'].forEach((href) => {
+      items.push({ label: text($(`${href} h2`)), meta: t('on this page', '页面内'), href, external: false });
     });
+    items.push({ label: t('About', '关于'), meta: t('on this page', '页面内'), href: '#about', external: false });
+    items.push({ label: t('中文', 'English'), meta: t('switch language', '切换语言'), action: () => setLang(lang === 'zh' ? 'en' : 'zh') });
 
-    items.push({ label: 'GitHub 全部仓库', meta: 'github.com', href: 'https://github.com/kadaliao?tab=repositories', external: true });
+    items.push({ label: t('All repositories on GitHub', 'GitHub 全部仓库'), meta: 'github.com', href: 'https://github.com/kadaliao?tab=repositories', external: true });
     return items;
   };
 
@@ -255,7 +306,9 @@
   const go = (item) => {
     if (!item) return;
     closePalette();
-    if (item.external) {
+    if (item.action) {
+      item.action();
+    } else if (item.external) {
       window.open(item.href, '_blank', 'noopener');
     } else {
       location.hash = item.href;
