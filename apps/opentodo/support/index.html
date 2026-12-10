@@ -47,13 +47,14 @@
 <p>新装的 App 默认只打开了专注。到“设置 → 功能模块”里打开需要的模块，iPhone 上它们会出现在“效率”标签里。关掉模块不会删除数据，再打开时还在。</p>
 
 <h3>AI 助手怎么用？会把我的数据发给谁？</h3>
-<p>在标签栏上方的“问点什么…”里打一句话，或者按住麦克风说一句，比如“明天下午3点和设计组开会，周五前交水电费”。改了什么都列在卡片上，可以一条一条撤回。默认经 OpenTodo 服务器使用，需要登录，每天有次数上限；这时你说的话和相关的任务会经我们的服务器转给 DeepSeek 的模型，服务器不保存内容。你也可以在“设置 → AI 助手”里填自己的 OpenAI 兼容服务（请求直接发过去，不经过我们），或者把 AI 助手关掉。语音在本机识别，声音不会上传。详见<a href="../privacy/">隐私政策</a>。</p>
+<p>在标签栏上方的“问点什么…”里打一句话，或者按住麦克风说一句，比如“明天下午3点和设计组开会，周五前交水电费”。改了什么都列在卡片上，可以一条一条撤回。默认经 OpenTodo 服务器使用，需要登录，每天有次数上限；这时你说的话和相关的任务会经我们的服务器（todo.liaoxingyi.com）转给 DeepSeek 的模型，服务器不保存内容。第一次使用前，App 会弹出说明征求你的同意，点“同意并继续”之前什么都不发送；以后可以在“设置 → AI 助手 → 数据发送”里关掉“允许发送给 DeepSeek”撤回同意。你也可以在“设置 → AI 助手”里填自己的 OpenAI 兼容服务（请求直接发过去，不经过我们），或者把 AI 助手关掉。语音在本机识别，声音不会上传。详见<a href="../privacy/">隐私政策</a>。</p>
 
 <h3>收不到提醒怎么办？</h3>
 <p>先到 iPhone 的“设置 → 通知 → OpenTodo”确认允许通知。提醒由系统按时发出，App 没打开也会提醒。如果开着系统的“专注模式”或“勿扰模式”，通知可能被静音。</p>
 
 <h3>怎么删除我的账号和数据？</h3>
-<p>退出登录会清除这台设备上的任务；删除 App 会删除设备上的全部数据。要删除账号和服务器上的全部数据，请用注册邮箱发邮件到 <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>，我们会在 7 天内删除并回信确认。</p>
+<p>在 App 里就能删除：打开“设置”（iPhone 上“任务”页右上角的齿轮，iPad 上侧栏顶部的齿轮）→ 点最上面的账号（你的邮箱）→ 最下面的“删除账号”，确认后立即删除，无法恢复。会删除的有：服务器上的账号、同步过的全部任务、清单、分组、过滤器、习惯和打卡、专注记录、倒数日，所有设备上的登录，以及 AI 助手的使用次数；这台设备上的任务和设置也会清除，App 回到未登录的状态，可以继续在本机使用。服务器备份里的副本会在 14 天内自动删除。Mac 版在“设置 → 账号 → 删除账号…”。</p>
+<p>只想清掉这台设备上的数据：退出登录会清除这台设备上的任务，删除 App 会删除设备上的全部数据。不能用 App 时，也可以用注册邮箱发邮件到 <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>，我们会在 7 天内删除并回信确认。</p>
 
 <p class="meta" style="margin-top:32px">相关链接：<a href="../privacy/">隐私政策</a></p>
 
@@ -63,8 +64,8 @@
 <ul>
   <li><strong>Sync:</strong> Settings (gear icon) → 登录以同步 → 注册, then sign in with the same account on your other device.</li>
   <li><strong>Matrix, habits, countdowns:</strong> turn them on in Settings → 功能模块.</li>
-  <li><strong>AI assistant:</strong> type or hold the mic in the 问点什么… bar. Through the OpenTodo server (sign-in required) your request and the relevant tasks are sent to DeepSeek to generate the reply; you can use your own OpenAI-compatible service or turn the assistant off in Settings → AI 助手.</li>
-  <li><strong>Delete your account:</strong> email us from your account address and we delete the account and all server data within 7 days.</li>
+  <li><strong>AI assistant:</strong> type or hold the mic in the 问点什么… bar. Through the OpenTodo server (sign-in required) your request and the relevant tasks are sent via todo.liaoxingyi.com to DeepSeek to generate the reply. The app asks for your consent before the first request and sends nothing until you agree; withdraw it any time in Settings → AI 助手 → 数据发送; you can use your own OpenAI-compatible service or turn the assistant off in Settings → AI 助手.</li>
+  <li><strong>Delete your account:</strong> in the app, Settings (gear icon) → your account (the email at the top) → 删除账号 (Delete Account). After you confirm, the account and all its server data (synced content, sign-ins on every device, AI usage counts) are deleted immediately, and the app's local tasks are cleared. If you can't use the app, email us from your account address and we delete it within 7 days.</li>
 </ul>
 <p>Contact: <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a> · <a href="../privacy/">Privacy Policy</a></p>
 </div>

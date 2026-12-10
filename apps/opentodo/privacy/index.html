@@ -31,7 +31,7 @@
 <body>
 <main>
 <h1>OpenTodo 隐私政策</h1>
-<p class="meta">适用于 iPhone 和 iPad 上的 OpenTodo · 生效日期：2026 年 12 月 10 日</p>
+<p class="meta">适用于 iPhone 和 iPad 上的 OpenTodo · 生效日期：2026 年 12 月 11 日</p>
 
 <div class="box">
   <p><strong>简单说：</strong>不登录时，你的任务只存在你的设备上，我们收不到任何东西。只有在你注册或登录 OpenTodo 账号（用来同步、用 AI 助手）后，账号信息和你要同步的内容才会存到开发者自己运营的同步服务器上。App 里没有广告，没有第三方统计或崩溃收集工具，不做跟踪，也不出售任何数据。</p>
@@ -56,14 +56,15 @@
 <p>这些数据只用于提供 App 的功能，不用于广告、营销或画像，不与其他公司的数据合并，也不用于跟踪你。</p>
 
 <h2>4. AI 助手和第三方服务</h2>
-<p>AI 助手默认“经 OpenTodo 服务器”使用，需要登录。只有在你发出一句话（打字或说话）、点“让 AI 看看”等按钮时，App 才会把这句话和完成它所需的上下文（相关任务的标题、日期、备注、子任务、清单和标签，清单和常用标签的名字，当前时间和你正在看的页面）发到我们的服务器，服务器再转给 <strong>DeepSeek</strong>（深度求索）的模型接口取得回答。我们的服务器只转发、不保存这些内容，只记一个当天的次数。DeepSeek 按它自己的隐私政策处理收到的请求。回顾页的“让 AI 看看”只发送汇总的数字，不发送任务明细。</p>
-<p>如果你在“设置 → AI 助手”里改用“自定义（OpenAI 兼容）”服务，请求会从你的设备直接发到你填写的服务地址，不经过我们的服务器，我们收不到；那时数据由你选择的服务商处理。你也可以在同一页关掉 AI 助手。</p>
+<p>AI 助手默认“经 OpenTodo 服务器”使用，需要登录。<strong>第一次使用前，App 会先弹出说明并征求你的同意</strong>：写明 AI 由 DeepSeek（深度求索）的模型回答，会发送你输入或说出的话和要用到的任务信息，经 <code>todo.liaoxingyi.com</code> 转发给 DeepSeek。你点“同意并继续”之前，什么都不会发送；点“暂不使用”则不发送，其他功能照常使用。同意之后，可以随时在“设置 → AI 助手 → 数据发送”里关掉“允许发送给 DeepSeek”撤回同意：之后不再发送，下次使用前会重新询问。</p>
+<p>同意之后，只有在你发出一句话（打字或说话）、点“让 AI 看看”等按钮时，App 才会把这句话和完成它所需的上下文（相关任务的标题、日期、备注、子任务、清单和标签，清单和常用标签的名字，当前时间和你正在看的页面）发到我们的服务器，服务器再转给 <strong>DeepSeek</strong>（深度求索）的模型接口取得回答。我们的服务器只转发、不保存这些内容，只记一个当天的次数。DeepSeek 按它自己的隐私政策处理收到的请求。回顾页的“让 AI 看看”只发送汇总的数字，不发送任务明细。</p>
+<p>如果你在“设置 → AI 助手”里改用“自定义（OpenAI 兼容）”服务，请求会从你的设备直接发到你自己填写的服务地址，不经过我们的服务器，我们收不到，也不会发给 DeepSeek（除非你填的就是 DeepSeek）；那时数据由你选择的服务商处理。你也可以在同一页关掉 AI 助手。</p>
 <p>除了上面的 DeepSeek，我们不向任何第三方提供或出售你的数据。服务器上的数据不会被出售或出租。</p>
 <p>如果你在登录时填写了自己部署的服务器地址，数据只会发到你自己的服务器，我们收不到。</p>
 
 <h2>5. 保存多久</h2>
 <ul>
-  <li>账号信息和同步的内容：保存到你删除账号为止。你在 App 里删除的任务会在服务器上留一个“已删除”的标记，好让其他设备也删掉它。</li>
+  <li>账号信息和同步的内容：保存到你删除账号为止（见第 6 节，在 App 里就能删除）。你在 App 里删除的任务会在服务器上留一个“已删除”的标记，好让其他设备也删掉它。</li>
   <li>登录会话：退出登录时立即从服务器删除。</li>
   <li>AI 使用次数：随账号保存，账号删除时一起删除。AI 请求的内容不保存。</li>
   <li>服务器每天备份一次数据库，备份最多保留 14 天，之后自动删除。</li>
@@ -71,8 +72,16 @@
 
 <h2>6. 删除你的数据</h2>
 <ul>
+  <li><strong>在 App 里删除账号：</strong>登录后打开“设置”（iPhone 上“任务”页右上角的齿轮，iPad 上侧栏顶部的齿轮）→ 点最上面的账号（你的邮箱）→ 页面最下面的“删除账号”。确认框会写明要删除的内容，确认后立即删除，无法恢复：
+    <ul>
+      <li>服务器上：账号本身（邮箱和密码散列）、同步过的全部内容（清单、任务、子任务、分组、过滤器、习惯和打卡、专注记录、倒数日）、所有设备上的登录会话、AI 助手的使用次数。这些在一次数据库操作里一起删除。</li>
+      <li>这台设备上：任务、设置和登录信息一并清除，App 回到未登录的状态，可以继续在本机使用。</li>
+      <li>其他登录了这个账号的设备会被退出登录（下次同步时提示“登录已失效”），不会再收到或上传任何内容；它们本机上的任务可以退出登录或删除 App 清除。</li>
+      <li>服务器每天的备份里可能还有删除前的副本，会在 14 天内随备份轮换自动删除。</li>
+    </ul>
+    Mac 版在“设置 → 账号 → 删除账号…”。同一个邮箱以后可以重新注册，那是一个全新的空账号。</li>
   <li><strong>设备上的数据：</strong>退出登录会清除这台设备上的任务（重新登录后会从服务器同步回来）；删除 App 会删除设备上的全部数据。</li>
-  <li><strong>账号和服务器上的数据：</strong>用注册邮箱发邮件到 <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>，说明要删除账号。我们会在 7 天内删除账号以及服务器上和它关联的全部数据（同步的内容、登录会话、AI 使用次数），并回信确认；备份中的副本会在 14 天内随备份轮换删除。</li>
+  <li><strong>不能用 App 时：</strong>也可以用注册邮箱发邮件到 <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>，说明要删除账号，我们会在 7 天内删除同样的数据并回信确认。</li>
 </ul>
 <p>你也可以随时写信要求查看、导出或更正你的数据。</p>
 
@@ -90,11 +99,11 @@
 
 <h2 lang="en">English summary</h2>
 <div class="en" lang="en">
-<p><strong>OpenTodo Privacy Policy</strong> · Effective December 10, 2026 · Contact: <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></p>
+<p><strong>OpenTodo Privacy Policy</strong> · Effective December 11, 2026 · Contact: <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></p>
 <p>Without an account, everything you create in OpenTodo stays on your device and nothing is sent to us. Voice input is transcribed on the device; audio is never uploaded. The app contains no ads, no analytics or crash-reporting SDKs, and no tracking.</p>
 <p>If you register or sign in to an OpenTodo account (optional, for sync and the AI assistant), the developer's own sync server (todo.liaoxingyi.com) stores, linked to your account and used only to provide the app's features: your <strong>email address</strong> (the password is stored only as a bcrypt hash); a server-generated <strong>user ID</strong> and login sessions; your <strong>synced content</strong> (lists, tasks, subtasks, sections, filters, habits and check-ins, focus sessions, countdowns); and a daily count of your <strong>AI assistant requests</strong> for the daily limit.</p>
-<p>When you use the AI assistant through the OpenTodo server, your request and the relevant tasks are forwarded to the <strong>DeepSeek</strong> API to generate the reply; our server does not store that content. If you configure your own OpenAI-compatible service, requests go directly from your device to that service and never reach us. We do not sell or share your data with anyone else.</p>
-<p>Data is kept until you delete your account; sessions are removed when you sign out; daily database backups are kept for up to 14 days. Signing out clears your tasks from the device, and deleting the app removes all local data. To delete your account and all server data, email us from your account address; we delete it within 7 days and confirm by reply. OpenTodo is not directed to children under 14.</p>
+<p>When you use the AI assistant through the OpenTodo server, your request and the relevant tasks are forwarded via todo.liaoxingyi.com to the <strong>DeepSeek</strong> API to generate the reply; our server does not store that content. <strong>Before the first such request the app asks for your consent</strong> in a screen that names DeepSeek and explains what is sent; nothing is sent until you tap “同意并继续” (Agree and continue). You can withdraw consent at any time in Settings → AI 助手 → 数据发送 (turn off “允许发送给 DeepSeek”); nothing is sent after that until you agree again. If you configure your own OpenAI-compatible service, requests go directly from your device to that service and never reach us. We do not sell or share your data with anyone else.</p>
+<p>Data is kept until you delete your account; sessions are removed when you sign out; daily database backups are kept for up to 14 days. Signing out clears your tasks from the device, and deleting the app removes all local data. <strong>You can delete your account in the app:</strong> Settings (gear icon) → your account (the email at the top) → 删除账号 (Delete Account). After you confirm, the account and all its server data (synced content, sign-ins on every device, AI usage counts) are deleted immediately and permanently, and the app's local tasks and sign-in are cleared; copies in daily backups expire within 14 days. If you can't use the app, you can also email us from your account address and we delete the same data within 7 days. OpenTodo is not directed to children under 14.</p>
 </div>
 </main>
 </body>
