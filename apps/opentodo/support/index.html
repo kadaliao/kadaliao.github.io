@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTodo 支持</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #ffffff; --card: #f5f5f7; --line: #d2d2d7; --accent: #14a38b; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #000000; --card: #1c1c1e; --line: #38383a; --accent: #2cc2a6; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 36px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 4px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 1.3em; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .box { background: var(--card); border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+  a { color: var(--accent); }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  main { overflow-wrap: break-word; }
+  .en { font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+<h1>OpenTodo 支持</h1>
+<p class="meta">iPhone 和 iPad 上的开源待办清单</p>
+
+<p>OpenTodo 是一个开源的待办清单：清单、标签、子任务、提醒和重复任务，带农历和法定节假日的日历，还有四象限、番茄专注、习惯打卡和倒数日。快速添加能读懂中文日期，比如“明天下午3点开会 #工作 !高”。不注册也能用，数据先存在你的设备上；登录账号后可以在几台设备之间同步，也可以用 AI 助手一句话安排任务。App 和同步服务都是开源的（AGPL-3.0），代码在 <a href="https://github.com/kadaliao/opentodo">github.com/kadaliao/opentodo</a>，同步服务可以自己部署，在登录页展开“服务器”填上地址就行。</p>
+
+<div class="box">
+  <p><strong>联系开发者：</strong><a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></p>
+  <p>反馈问题时，请写上设备型号、系统版本和 App 版本（在“设置 → 关于”里），最好附一张截图。一般会在几天内回复。</p>
+</div>
+
+<h2>常见问题</h2>
+
+<h3>一定要注册账号吗？</h3>
+<p>不用。不登录时所有功能（任务、清单、提醒、日历、搜索、过滤器、效率模块）都能用，数据只存在这台设备上。只有想在几台设备之间同步，或者想用经 OpenTodo 服务器的 AI 助手时，才需要账号。</p>
+
+<h3>怎么在 iPhone 和 iPad 之间同步？</h3>
+<p>打开“设置”（iPhone 上在“任务”页右上角的齿轮，iPad 上在侧栏顶部），点最上面的“登录以同步”，选“注册”，填邮箱和至少 8 位的密码。在另一台设备上用同一个账号登录就行。登录时，这台设备上已有的任务会合并进账号。改动会在两秒后自动同步，没网时照常使用，联网后自动补上。</p>
+
+<h3>四象限、习惯、倒数日在哪里？</h3>
+<p>新装的 App 默认只打开了专注。到“设置 → 功能模块”里打开需要的模块，iPhone 上它们会出现在“效率”标签里。关掉模块不会删除数据，再打开时还在。</p>
+
+<h3>AI 助手怎么用？会把我的数据发给谁？</h3>
+<p>在标签栏上方的“问点什么…”里打一句话，或者按住麦克风说一句，比如“明天下午3点和设计组开会，周五前交水电费”。改了什么都列在卡片上，可以一条一条撤回。默认经 OpenTodo 服务器使用，需要登录，每天有次数上限；这时你说的话和相关的任务会经我们的服务器转给 DeepSeek 的模型，服务器不保存内容。你也可以在“设置 → AI 助手”里填自己的 OpenAI 兼容服务（请求直接发过去，不经过我们），或者把 AI 助手关掉。语音在本机识别，声音不会上传。详见<a href="../privacy/">隐私政策</a>。</p>
+
+<h3>收不到提醒怎么办？</h3>
+<p>先到 iPhone 的“设置 → 通知 → OpenTodo”确认允许通知。提醒由系统按时发出，App 没打开也会提醒。如果开着系统的“专注模式”或“勿扰模式”，通知可能被静音。</p>
+
+<h3>怎么删除我的账号和数据？</h3>
+<p>退出登录会清除这台设备上的任务；删除 App 会删除设备上的全部数据。要删除账号和服务器上的全部数据，请用注册邮箱发邮件到 <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>，我们会在 7 天内删除并回信确认。</p>
+
+<p class="meta" style="margin-top:32px">相关链接：<a href="../privacy/">隐私政策</a></p>
+
+<h2 lang="en">English</h2>
+<div class="en" lang="en">
+<p><strong>OpenTodo Support.</strong> OpenTodo is an open-source to-do list for iPhone and iPad (interface in Simplified Chinese): lists, tags, subtasks, reminders and repeating tasks, a calendar with the Chinese lunar calendar and public holidays, plus an Eisenhower matrix, focus timer, habit tracker and countdowns. It works without an account and keeps data on your device; an optional free account syncs your tasks between devices and enables the AI assistant.</p>
+<ul>
+  <li><strong>Sync:</strong> Settings (gear icon) → 登录以同步 → 注册, then sign in with the same account on your other device.</li>
+  <li><strong>Matrix, habits, countdowns:</strong> turn them on in Settings → 功能模块.</li>
+  <li><strong>AI assistant:</strong> type or hold the mic in the 问点什么… bar. Through the OpenTodo server (sign-in required) your request and the relevant tasks are sent to DeepSeek to generate the reply; you can use your own OpenAI-compatible service or turn the assistant off in Settings → AI 助手.</li>
+  <li><strong>Delete your account:</strong> email us from your account address and we delete the account and all server data within 7 days.</li>
+</ul>
+<p>Contact: <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a> · <a href="../privacy/">Privacy Policy</a></p>
+</div>
+</main>
+</body>
+</html>
