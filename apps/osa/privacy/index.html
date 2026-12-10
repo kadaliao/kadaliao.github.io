@@ -29,10 +29,10 @@
 <main>
 <p class="lang"><a href="#zh">简体中文</a></p>
 <h1>Open Super Agent Privacy Policy</h1>
-<p class="meta">Effective date: December 10, 2026 · Developer: Xingyi Liao</p>
+<p class="meta">Effective date: December 11, 2026 · Developer: Xingyi Liao</p>
 
 <div class="card">
-<p><strong>In short:</strong> Open Super Agent is an app for the open-super-agent server that <em>you</em> run. Your conversations, files and settings go from the app to your own server, not to us. The only thing that reaches a service we operate is the push-notification registration, and only if you turn notifications on. Notification contents are end-to-end encrypted, so we cannot read them. There are no ads, analytics or tracking in the app.</p>
+<p><strong>In short:</strong> Open Super Agent is an app for the open-super-agent server that <em>you</em> run. Your conversations, files and settings go from the app to your own server, not to us. The only thing that reaches a service we operate is the push-notification registration, and only if you turn notifications on. If you report a reply, the report goes to us by email, and only if you send it. Notification contents are end-to-end encrypted, so we cannot read them. There are no ads, analytics or tracking in the app.</p>
 </div>
 
 <h2>1. What the app is</h2>
@@ -40,6 +40,7 @@
 
 <h2>2. Data that goes to your own server</h2>
 <p>Everything you do in the app is sent directly to the server you connected: the messages you write, the files, photos and videos you choose to attach, your answers to approval cards, and your settings. This data is stored on your server and processed by the AI model providers and connected apps that <em>you</em> configure on that server, under their own privacy policies. We don't run your server and we don't receive, store or have access to this data.</p>
+<p>Before you connect to a server for the first time, the app shows a short notice, <strong>AI and your data</strong>, which explains this and asks you to agree. You can read it again at any time from the links at the bottom of the connect screen, or from the ⓘ menu at the top of a chat.</p>
 <p>On your device, the app stores the address of the server you connected and the login session (a cookie) for that server, so you don't have to sign in again each time.</p>
 
 <h2>3. Data that goes to us: push notifications (optional)</h2>
@@ -56,7 +57,11 @@
   <li><strong>Third party:</strong> Apple Push Notification service, which delivers the encrypted notification to your device.</li>
 </ul>
 
-<h2>4. Permissions</h2>
+<h2>4. Reports you send us (optional)</h2>
+<p>You can report a Bot's reply that is offensive, harmful, inaccurate or otherwise wrong: tap <strong>Report</strong> under the reply, or use <strong>Report a problem</strong> in the ⓘ menu at the top of a chat. The app then opens an email to us in your mail app. You can read and edit it, and nothing is sent unless you send it. It contains the reason you picked, the text of the reply you're reporting (up to 1,500 characters), your server's address, the chat's number and name, and the app and iOS versions, plus your email address as the sender.</p>
+<p>We use reports only to look into the problem, and we review them within 24 hours. We keep report emails only as long as we need them for that, and we don't use them for anything else. Email us if you want a report you sent deleted.</p>
+
+<h2>5. Permissions</h2>
 <ul>
   <li><strong>Notifications</strong>: asked only when you choose to turn them on.</li>
   <li><strong>Camera and microphone</strong>: only when you choose to take a photo or record a video to send to a Bot. The result goes to your server.</li>
@@ -64,20 +69,21 @@
   <li><strong>Local network</strong>: only to reach a server on your own network (for example a home server).</li>
 </ul>
 
-<h2>5. What we don't do</h2>
+<h2>6. What we don't do</h2>
 <ul>
   <li>No analytics, crash reporting, advertising or tracking SDKs.</li>
   <li>We don't sell or share data, and we don't use it for advertising.</li>
   <li>We don't send your conversations to any AI service. Which AI provider your server uses is your choice, made on your server.</li>
+  <li>We don't receive your conversations, except the text of a reply you choose to report to us.</li>
 </ul>
 
-<h2>6. Retention</h2>
+<h2>7. Retention</h2>
 <ul>
   <li>Push registrations are deleted when you turn notifications off in the app, when Apple reports that the token is no longer valid, or automatically after 90 days without a successful notification.</li>
   <li>Data on your own server is kept for as long as you keep it there. You control it.</li>
 </ul>
 
-<h2>7. How to delete your data</h2>
+<h2>8. How to delete your data</h2>
 <ul>
   <li><strong>Notifications:</strong> turn notifications off in the app's Settings → Notifications. This deletes the registration on the relay. Deleting the app also stops all notifications; the leftover registration is removed automatically as described above.</li>
   <li><strong>Data on this device:</strong> delete the app.</li>
@@ -85,22 +91,23 @@
   <li>If you'd like us to remove a push registration right away, email us. We'll ask for the time you turned notifications on so we can find it.</li>
 </ul>
 
-<h2>8. Demo server</h2>
+<h2>9. Demo server</h2>
 <p>For Apple's App Review and for beta testing we run a demo server (<code>demo.cclsp.top</code>). It isn't part of the app and isn't needed to use it. If you sign in to it, what you type there is stored on that server and sent to DeepSeek to generate the Bot's replies. Please don't enter personal information there. Email us if you want something you entered removed.</p>
 
-<h2>9. Children</h2>
+<h2>10. Children</h2>
 <p>The app is not directed at children under 13, and we don't knowingly collect personal information from children.</p>
 
-<h2>10. Changes</h2>
+<h2>11. Changes</h2>
 <p>If this policy changes, we'll update this page and its effective date.</p>
 
-<h2>11. Contact</h2>
+<h2>12. Contact</h2>
 <p>Questions or requests: <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></p>
 
 <h2 id="zh">简体中文（摘要）</h2>
-<p>Open Super Agent 是连接你自己部署的 open-super-agent 服务器的客户端，App 里不带模型也不带服务器。你在 App 里发的消息、附带的文件和照片、确认卡片的回答，都直接发到你自己的服务器，由你在服务器上配置的模型服务和应用处理；我们看不到，也不保存。</p>
+<p>Open Super Agent 是连接你自己部署的 open-super-agent 服务器的客户端，App 里不带模型也不带服务器。你在 App 里发的消息、附带的文件和照片、确认卡片的回答，都直接发到你自己的服务器，由你在服务器上配置的模型服务和应用处理；我们看不到，也不保存。第一次连接服务器前，App 会显示“AI 和你的数据”说明并请你同意；之后可以在连接页底部或对话顶部的 ⓘ 菜单里再看。</p>
 <p>唯一会经过我们的是推送：你打开通知后，App 会在我们运营的推送中转（<code>push.cclsp.top</code>）登记这台设备的苹果推送令牌和你服务器的推送公钥。通知内容在你的服务器上加密、在手机上解密，中转只转发密文、看不到内容，也不写访问日志；这份登记不和任何身份关联，不用于广告或追踪。在 App 的“设置 → 通知”里关掉通知会删除登记，90 天没有成功推送过的登记也会自动删除。</p>
-<p>App 里没有统计、广告或追踪。相机、麦克风、相册（只写入）和本地网络权限只在你用到对应功能时使用。我们为 App 审核和内测运行一个演示服务器（<code>demo.cclsp.top</code>），在那里输入的内容会存在该服务器上并发给 DeepSeek 生成回复，请不要在那里输入个人信息。本 App 不面向 13 岁以下儿童。联系我们：<a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>。生效日期：2026 年 12 月 10 日。</p>
+<p>如果你举报某条回复（回复下方的“举报”，或对话顶部 ⓘ 菜单里的“举报问题”），App 会在你的邮件 App 里写好一封发给我们的邮件，内容包括你选的原因、被举报的回复文字（最多 1500 字）、服务器地址、对话编号和名字、App 和 iOS 版本；只有你点发送才会发出。我们只用它处理问题，24 小时内处理，处理完不再保留。</p>
+<p>App 里没有统计、广告或追踪。相机、麦克风、相册（只写入）和本地网络权限只在你用到对应功能时使用。我们为 App 审核和内测运行一个演示服务器（<code>demo.cclsp.top</code>），在那里输入的内容会存在该服务器上并发给 DeepSeek 生成回复，请不要在那里输入个人信息。本 App 不面向 13 岁以下儿童。联系我们：<a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>。生效日期：2026 年 12 月 11 日。</p>
 
 <footer>© 2026 Xingyi Liao</footer>
 </main>
