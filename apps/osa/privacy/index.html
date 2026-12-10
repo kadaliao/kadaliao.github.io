@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Super Agent Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1c1c1e; --muted:#5f5f66; --bg:#ffffff; --line:#e5e5ea; --card:#f6f6f8; --link:#2f5bd8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececef; --muted:#a1a1a8; --bg:#111113; --line:#2c2c31; --card:#1a1a1d; --link:#8fa8ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; -webkit-text-size-adjust:100%; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:28px; line-height:1.25; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 10px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:17px; margin:22px 0 6px; }
+  p, li { color:var(--fg); }
+  .meta { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  a { color:var(--link); }
+  ul { padding-left:22px; }
+  .lang { font-size:14px; color:var(--muted); }
+  footer { margin-top:48px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<p class="lang"><a href="#zh">简体中文</a></p>
+<h1>Open Super Agent Privacy Policy</h1>
+<p class="meta">Effective date: December 10, 2026 · Developer: Xingyi Liao</p>
+
+<div class="card">
+<p><strong>In short:</strong> Open Super Agent is an app for the open-super-agent server that <em>you</em> run. Your conversations, files and settings go from the app to your own server, not to us. The only thing that reaches a service we operate is the push-notification registration, and only if you turn notifications on. Notification contents are end-to-end encrypted, so we cannot read them. There are no ads, analytics or tracking in the app.</p>
+</div>
+
+<h2>1. What the app is</h2>
+<p>Open Super Agent (the "app") is a client. It doesn't contain an AI model or a server. You connect it to an open-super-agent server that you or your organization run, by scanning a QR code or typing the server's address. The screens you see in the app are served by that server.</p>
+
+<h2>2. Data that goes to your own server</h2>
+<p>Everything you do in the app is sent directly to the server you connected: the messages you write, the files, photos and videos you choose to attach, your answers to approval cards, and your settings. This data is stored on your server and processed by the AI model providers and connected apps that <em>you</em> configure on that server, under their own privacy policies. We don't run your server and we don't receive, store or have access to this data.</p>
+<p>On your device, the app stores the address of the server you connected and the login session (a cookie) for that server, so you don't have to sign in again each time.</p>
+
+<h2>3. Data that goes to us: push notifications (optional)</h2>
+<p>A server you run yourself can't send notifications to an Apple device directly, so notifications pass through a small push relay we operate at <code>push.cclsp.top</code>. This happens only if you turn notifications on.</p>
+<table>
+  <tr><th>What</th><th>Why</th></tr>
+  <tr><td>Your device's Apple push token and whether it is a development or production token</td><td>To deliver notifications to this device through Apple Push Notification service (APNs)</td></tr>
+  <tr><td>Your server's public push key (a VAPID public key)</td><td>So the relay only accepts notifications signed by the server you registered</td></tr>
+</table>
+<ul>
+  <li><strong>Encrypted contents.</strong> Your server encrypts each notification (Web Push encryption, RFC 8291) with a key that is created on your phone and never leaves it. The relay forwards the ciphertext to Apple unchanged, and your phone decrypts it. The relay cannot read titles or text.</li>
+  <li><strong>What the relay can see:</strong> the push token, the IP addresses of your phone and your server when they connect, and the time and size of each notification. It does not keep access logs.</li>
+  <li><strong>Not linked to you.</strong> There are no accounts on our side. The registration isn't tied to your name, email or any other identity, and it isn't used for advertising or tracking.</li>
+  <li><strong>Third party:</strong> Apple Push Notification service, which delivers the encrypted notification to your device.</li>
+</ul>
+
+<h2>4. Permissions</h2>
+<ul>
+  <li><strong>Notifications</strong>: asked only when you choose to turn them on.</li>
+  <li><strong>Camera and microphone</strong>: only when you choose to take a photo or record a video to send to a Bot. The result goes to your server.</li>
+  <li><strong>Photos (add only)</strong>: only to save an image you chose to save. The app can't read your photo library.</li>
+  <li><strong>Local network</strong>: only to reach a server on your own network (for example a home server).</li>
+</ul>
+
+<h2>5. What we don't do</h2>
+<ul>
+  <li>No analytics, crash reporting, advertising or tracking SDKs.</li>
+  <li>We don't sell or share data, and we don't use it for advertising.</li>
+  <li>We don't send your conversations to any AI service. Which AI provider your server uses is your choice, made on your server.</li>
+</ul>
+
+<h2>6. Retention</h2>
+<ul>
+  <li>Push registrations are deleted when you turn notifications off in the app, when Apple reports that the token is no longer valid, or automatically after 90 days without a successful notification.</li>
+  <li>Data on your own server is kept for as long as you keep it there. You control it.</li>
+</ul>
+
+<h2>7. How to delete your data</h2>
+<ul>
+  <li><strong>Notifications:</strong> turn notifications off in the app's Settings → Notifications. This deletes the registration on the relay. Deleting the app also stops all notifications; the leftover registration is removed automatically as described above.</li>
+  <li><strong>Data on this device:</strong> delete the app.</li>
+  <li><strong>Data on your server:</strong> delete it on your server (in its web interface or by removing its data directory). The app doesn't create accounts with us, so there is no account with us to delete; any password on your server is set by whoever runs that server.</li>
+  <li>If you'd like us to remove a push registration right away, email us. We'll ask for the time you turned notifications on so we can find it.</li>
+</ul>
+
+<h2>8. Demo server</h2>
+<p>For Apple's App Review and for beta testing we run a demo server (<code>demo.cclsp.top</code>). It isn't part of the app and isn't needed to use it. If you sign in to it, what you type there is stored on that server and sent to DeepSeek to generate the Bot's replies. Please don't enter personal information there. Email us if you want something you entered removed.</p>
+
+<h2>9. Children</h2>
+<p>The app is not directed at children under 13, and we don't knowingly collect personal information from children.</p>
+
+<h2>10. Changes</h2>
+<p>If this policy changes, we'll update this page and its effective date.</p>
+
+<h2>11. Contact</h2>
+<p>Questions or requests: <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></p>
+
+<h2 id="zh">简体中文（摘要）</h2>
+<p>Open Super Agent 是连接你自己部署的 open-super-agent 服务器的客户端，App 里不带模型也不带服务器。你在 App 里发的消息、附带的文件和照片、确认卡片的回答，都直接发到你自己的服务器，由你在服务器上配置的模型服务和应用处理；我们看不到，也不保存。</p>
+<p>唯一会经过我们的是推送：你打开通知后，App 会在我们运营的推送中转（<code>push.cclsp.top</code>）登记这台设备的苹果推送令牌和你服务器的推送公钥。通知内容在你的服务器上加密、在手机上解密，中转只转发密文、看不到内容，也不写访问日志；这份登记不和任何身份关联，不用于广告或追踪。在 App 的“设置 → 通知”里关掉通知会删除登记，90 天没有成功推送过的登记也会自动删除。</p>
+<p>App 里没有统计、广告或追踪。相机、麦克风、相册（只写入）和本地网络权限只在你用到对应功能时使用。我们为 App 审核和内测运行一个演示服务器（<code>demo.cclsp.top</code>），在那里输入的内容会存在该服务器上并发给 DeepSeek 生成回复，请不要在那里输入个人信息。本 App 不面向 13 岁以下儿童。联系我们：<a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>。生效日期：2026 年 12 月 10 日。</p>
+
+<footer>© 2026 Xingyi Liao</footer>
+</main>
+</body>
+</html>

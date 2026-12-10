@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Super Agent Support</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1c1c1e; --muted:#5f5f66; --bg:#ffffff; --line:#e5e5ea; --card:#f6f6f8; --link:#2f5bd8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececef; --muted:#a1a1a8; --bg:#111113; --line:#2c2c31; --card:#1a1a1d; --link:#8fa8ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; -webkit-text-size-adjust:100%; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:28px; line-height:1.25; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 10px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:17px; margin:22px 0 6px; }
+  .meta { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:16px 0; }
+  a { color:var(--link); }
+  ul, ol { padding-left:22px; }
+  .lang { font-size:14px; color:var(--muted); }
+  footer { margin-top:48px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<p class="lang"><a href="#zh">简体中文</a></p>
+<h1>Open Super Agent Support</h1>
+<p class="meta">The iPhone and iPad app for open-super-agent</p>
+
+<p>Open Super Agent connects your iPhone or iPad to an open-super-agent server that you run yourself: a self-hosted, open-source AI teammate. In the app you chat with your Bots, follow background tasks step by step, answer the questions they ask, approve or deny important actions, and get notified when something needs you. Your data stays on your server.</p>
+
+<div class="card">
+<p><strong>Contact:</strong> <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>. Please include your iOS version, the app version (iPhone Settings → Apps → Open Super Agent) and what you were doing when the problem happened. We usually reply within a few days.</p>
+</div>
+
+<h2>FAQ</h2>
+
+<h3>Do I need my own server?</h3>
+<p>Yes. The app is a client and doesn't include a server or an AI model. You can run open-super-agent with Docker on a VPS or a computer at home, or with the free Mac app. You also need an API key from the model provider you choose (for example DeepSeek, OpenAI or another OpenAI-compatible service), or a local model. Setup guide: <a href="https://kadaliao.github.io/open-super-agent/">kadaliao.github.io/open-super-agent</a>.</p>
+
+<h3>How do I connect the app to my server?</h3>
+<ol>
+  <li>Easiest: on your computer, open your server's web page and go to Settings → Phone app. Scan the QR code with the iPhone Camera and tap "Open in Open Super Agent". You are signed in automatically (the code works once, for 5 minutes).</li>
+  <li>Or open the app, type your server's address under "Or enter the address" and tap Connect, then sign in with your server's password.</li>
+</ol>
+<p>Your phone must be able to reach that address: a domain with HTTPS, a LAN IP on the same Wi‑Fi, or a Tailscale address all work. <code>localhost</code> does not.</p>
+
+<h3>I don't get notifications.</h3>
+<ul>
+  <li>In the app, open Settings → Notifications and make sure notifications are on.</li>
+  <li>If you tapped "Don't Allow" earlier, turn them on in iPhone Settings → Notifications → Open Super Agent.</li>
+  <li>Notifications are sent while the app isn't on screen. If the app is open on the conversation, you'll see the reply there instead.</li>
+  <li>Your server must be able to reach the internet to send them.</li>
+</ul>
+
+<h3>Can you read my chats or notifications?</h3>
+<p>No. Conversations go straight from the app to your server. Notifications are encrypted by your server and decrypted on your phone; our push relay only passes the ciphertext to Apple. See the <a href="../privacy/">Privacy Policy</a>.</p>
+
+<h3>How do I switch to another server or sign out?</h3>
+<p>In the app, open Settings → Phone app and tap "Switch server" to go back to the connect screen. If your server has a password, Settings also has a sign-out button. Scanning a QR code from a different server asks you before switching.</p>
+
+<h3>Who pays for the AI?</h3>
+<p>You use your own model provider account, and usage is billed by that provider. The Insights page in the app shows what your Bots have spent, and you can set a daily budget on your server.</p>
+
+<h2 id="zh">简体中文</h2>
+<p>Open Super Agent 是 open-super-agent（开源、自己部署的 AI 同事）的 iPhone / iPad 客户端：连上你自己的服务器后，可以和 Bot 对话、看后台任务每一步、回答 Bot 的提问、确认或拒绝关键操作，有事要你处理时收到通知。数据留在你的服务器上。</p>
+<ul>
+  <li><strong>需要自己的服务器吗？</strong>需要。App 里不带服务器和模型。可以用 Docker 部署在 VPS 或家里的电脑上，也可以用免费的 Mac 桌面版；模型用你自己的服务商账号。部署说明见 <a href="https://kadaliao.github.io/open-super-agent/">项目主页</a>。</li>
+  <li><strong>怎么连接？</strong>在电脑上打开服务器网页的 设置 → 手机 App，用 iPhone 相机扫二维码；或者在 App 里填服务器地址，再输入服务器的密码。</li>
+  <li><strong>收不到通知？</strong>在 App 的“设置 → 通知”里打开；以前点过“不允许”的，到 iPhone 的“设置 → 通知 → Open Super Agent”里改回来。</li>
+  <li><strong>你们能看到我的对话吗？</strong>看不到。对话直接发到你的服务器；通知在服务器上加密、在手机上解密，推送中转只转发密文。</li>
+</ul>
+<p>联系我们：<a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></p>
+
+<footer>© 2026 Xingyi Liao · <a href="../privacy/">Privacy Policy</a></footer>
+</main>
+</body>
+</html>

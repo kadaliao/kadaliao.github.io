@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mofudom Privacy Policy</title>
+<style>
+  :root { color-scheme: light; --ink: #2b2420; --soft: #6b5f57; --accent: #f07c2e; --line: #eadfd6; --bg: #fffaf5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  h3 { font-size: 1rem; margin: 20px 0 4px; }
+  p, li { color: var(--ink); }
+  .meta { color: var(--soft); margin: 0; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--soft); font-weight: 600; }
+  a { color: #c45a12; }
+  footer { margin-top: 48px; color: var(--soft); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: 0; padding: 2px 0; } tr { border-bottom: 1px solid var(--line); padding: 8px 0; } td:first-child { font-weight: 600; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Mofudom Privacy Policy</h1>
+  <p class="meta">Effective 10 December 2026</p>
+</header>
+
+<div class="box">
+  <p><strong>In short.</strong> Mofudom is a map game: you photograph cats and dogs, and each photo claims the hexagon-shaped map cell (about 70&nbsp;m across) you are standing in. To make that work, our server keeps your account, the photos you submit and where each one was taken. Other players see your nickname, your photos and the cells you hold, never your exact coordinates. There are no ads, no analytics and no tracking, and nothing about you is sold. You can delete your account in the app at any time.</p>
+</div>
+
+<p>This policy covers the Mofudom app for iPhone. Mofudom is made by Xingyi Liao (Kada Liao), an independent developer, who is responsible for your data.</p>
+
+<h2>1. What we collect</h2>
+<table>
+  <thead><tr><th>Data</th><th>What exactly</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Photos</td><td>Each pet photo you take in the app, and a small thumbnail made from it. Embedded metadata (EXIF, GPS tags) is stripped when the file arrives.</td><td>To claim cells and show your collection and the cell's photos to players.</td></tr>
+    <tr><td>Precise location</td><td>Your device's position and its accuracy at the moment you submit a photo.</td><td>To work out which cell the photo claims, to detect cheating and to review reported photos. Other players see only the cell.</td></tr>
+    <tr><td>Coarse location</td><td>When you open the map, the app sends your position once; we keep only the area it falls in (about 0.7&nbsp;km²).</td><td>To place wild factions (computer-controlled cat and dog bosses) near where people play.</td></tr>
+    <tr><td>Name</td><td>The nickname you choose. If you use Sign in with Apple and choose to share your name, your first name becomes your first nickname.</td><td>Shown to other players in the game.</td></tr>
+    <tr><td>User ID</td><td>Your Mofudom account ID, and the stable identifier Apple gives us if you use Sign in with Apple.</td><td>To sign you in and keep your game together.</td></tr>
+    <tr><td>Device ID</td><td>If you play without an account, a random identifier the app creates and keeps on your device.</td><td>To sign you back in on this device.</td></tr>
+    <tr><td>Gameplay content</td><td>The cells you hold, your base, your pack, titles and streaks, and in-app notifications about your cells. Also your time zone, so days end at your local midnight.</td><td>To run the game.</td></tr>
+    <tr><td>Other user content</td><td>Names and tags of packs you create, and reports you file about other players' photos (the reason and an optional note).</td><td>To run packs and moderate photos.</td></tr>
+  </tbody>
+</table>
+<p>While you use the map, the app also sends the area on screen (and, for local leaderboards, your approximate position) so the server can return the cells and rankings there. These requests are not stored. The app does not use your location in the background.</p>
+<p>We do <strong>not</strong> collect your email address, contacts, health data, advertising identifier, or anything for advertising. The app contains no advertising, analytics or crash-reporting SDKs, and we do not track you across other companies' apps or websites.</p>
+
+<h2>2. What other players can see</h2>
+<ul>
+  <li>Your nickname, map colour, pack, title, photo counts, streak and the date you joined.</li>
+  <li>The cells you hold, and your base if you set one (a base is public on the map by design).</li>
+  <li>Your photos, with the cell and the time they were taken.</li>
+  <li><strong>Hide my home:</strong> if you turn it on (Me &rsaquo; Edit profile), others see your home cell as a grey cell with no name, and photos you take there are visible only to you.</li>
+  <li>When you report a photo, the player who took it is not told who reported it.</li>
+</ul>
+
+<h2>3. Where your data goes</h2>
+<ul>
+  <li><strong>Our server.</strong> Everything above is sent over HTTPS to our server at api.mofudom.com, a virtual server we rent from RackNerd in the United States. Photos are stored on that server. Photo checks (is there a real cat or dog?) run on the same server with open-source models; photos are not sent to any outside AI service and are not used to train models.</li>
+  <li><strong>Apple.</strong> If you use Sign in with Apple, Apple confirms your identity to us. The map is drawn by Apple Maps, and your device loads map tiles from Apple directly under Apple's privacy policy; we do not send Apple your photos or your account.</li>
+</ul>
+<p>We do not sell or rent personal data and do not share it for advertising. We may disclose data if the law requires it, or to protect players or the public from harm.</p>
+
+<h2>4. How long we keep it</h2>
+<ul>
+  <li>Account data, photos and photo locations: as long as you have an account. Photos removed by moderation are deleted.</li>
+  <li>Coarse location for wild factions: deleted after 7 days.</li>
+  <li>Map and leaderboard requests: not stored. We do not keep access logs; short error logs without photos or locations are rotated automatically.</li>
+  <li>Server backups are overwritten within 30 days.</li>
+</ul>
+
+<h2>5. Deleting your data</h2>
+<p>In the app, go to <strong>Me &rsaquo; Edit profile (pencil icon) &rsaquo; Delete account</strong> and confirm. This immediately deletes your profile, sign-in links, photos and their files, notifications, base and pack membership from our server, and your cells become unclaimed. If you lead a pack that has other members, leave the pack first (the longest-standing member becomes leader). If you used Sign in with Apple, you can also stop using your Apple ID with Mofudom in iOS Settings &rsaquo; your name &rsaquo; Sign-In &amp; Security &rsaquo; Sign in with Apple.</p>
+<p>You can also email us to delete your account or to ask for a copy of your data; we answer within 30 days. Camera and location access can be turned off at any time in iOS Settings.</p>
+
+<h2>6. Children</h2>
+<p>Mofudom is not directed at children under 13, and we do not knowingly collect data from them. If you believe a child has given us data, email us and we will delete it.</p>
+
+<h2>7. Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new effective date. Significant changes will also be announced in the app.</p>
+
+<h2>8. Contact</h2>
+<p>Xingyi Liao (Mofudom) &middot; <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></p>
+
+<h2 lang="zh-Hans">简体中文摘要</h2>
+<div lang="zh-Hans">
+<p>毛乎王国（Mofudom）是一款拍猫拍狗占地盘的地图游戏。我们收集：你在应用内拍的照片和缩略图（上传时去掉 EXIF、GPS 等元数据）；拍照那一刻的精确位置和精度（用来判断照片属于哪个格子、防作弊、审核被举报的照片，其他玩家只能看到格子）；打开地图时的大致区域（约 0.7 平方公里，用来安排野生势力，7 天后删除）；昵称（用 Apple 登录且你同意分享名字时，名字会作为初始昵称）；账号 ID、Apple 提供的标识符，以及不注册时应用生成的随机设备标识；游戏数据（格子、大本营、毛团、称号、连续天数、消息、时区）；你创建的毛团名称和你提交的举报。</p>
+<p>数据通过 HTTPS 传到我们在美国租用的 RackNerd 服务器（api.mofudom.com）并存放在那里；识别猫狗的模型也在这台服务器上运行，照片不会发给任何外部 AI 服务，也不会用来训练模型。使用 Apple 登录时由 Apple 验证身份；地图由 Apple 地图绘制。没有广告、统计或崩溃上报 SDK，不追踪你，不出售任何数据。</p>
+<p>数据在账号存在期间保留，备份 30 天内覆盖。在应用里进入“我的 › 编辑资料（铅笔图标）› 注销账号”即可立即删除账号、照片和所有游戏数据。本应用不面向 13 岁以下儿童。联系邮箱：<a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>。生效日期：2026 年 12 月 10 日。</p>
+</div>
+
+<footer>&copy; 2026 Xingyi Liao &middot; <a href="../support/">Mofudom Support</a></footer>
+</main>
+</body>
+</html>
