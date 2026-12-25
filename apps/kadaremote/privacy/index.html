@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KadaRemote 隐私政策</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #ffffff; --card: #f5f5f7; --accent: #f28c28; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #000000; --card: #1c1c1e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  h3 { font-size: 17px; margin: 20px 0 4px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 22px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+  .summary { background: var(--card); border-radius: 14px; padding: 16px 18px; border-left: 4px solid var(--accent); }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--card); margin: 40px 0; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+<h1>KadaRemote 隐私政策</h1>
+<p class="meta">适用于 iPhone、iPad 和 Mac 上的 KadaRemote · 生效日期：2026 年 12 月 25 日</p>
+<p><strong>KadaRemote 不收集任何数据。</strong>没有账号，没有广告，没有统计或崩溃上报工具，开发者也没有服务器。画面、声音、键盘和鼠标操作、剪贴板、文件和终端内容，只在你的设备和你要控制的电脑之间直接传输，全程端到端加密，开发者看不到。</p>
+
+<h2>数据传到哪里</h2>
+<p>KadaRemote 只连接你自己添加的电脑，走局域网，或者走你自己的 Tailscale 网络。传输的内容有：</p>
+<ul>
+  <li>电脑的画面和声音，以及你的触摸、键盘和鼠标操作。</li>
+  <li>剪贴板：打开“同步剪贴板”时，在两台设备之间同步文字和图片。密码管理器标记为保密的内容不会从 Mac 发出去。可以随时关掉。</li>
+  <li>你选择发送或下载的文件。</li>
+  <li>终端：输入的命令和显示的内容。打开终端时输入的登录密码，只在加密连接里发给那台电脑核对，两边都不保存。</li>
+  <li>设备的名称和型号，用来在对方的列表里显示。</li>
+</ul>
+
+<h2>保存在设备上的数据</h2>
+<ul>
+  <li>你添加的电脑：名称、地址、公钥、上次的桌面缩略图和画质等设置。</li>
+  <li>这台设备的身份密钥：iPhone 和 iPad 存在钥匙串里，Mac 存在 App 自己的文件夹里。</li>
+  <li>你下载的文件。</li>
+</ul>
+<p>这些只存在本机，不会发给开发者。在 App 里删除一台电脑，它的记录和缩略图会一起删掉；删除 App，其余数据也会删掉（iOS 可能会保留钥匙串里的密钥，它不包含个人信息）。</p>
+
+<h2>权限</h2>
+<ul>
+  <li><strong>本地网络</strong>：发现和连接同一网络里的电脑。</li>
+  <li><strong>相机</strong>（iPhone、iPad）：只用来扫描配对二维码，画面在本机识别，不保存。</li>
+  <li><strong>辅助功能</strong>（Mac，可选）：把 ⌘Tab 这类系统快捷键发给对方的电脑；在被控制的 Mac 上，用来执行对方的操作。</li>
+  <li><strong>录屏与系统录音</strong>（只有被控制的 Mac 需要）：把画面和声音传给正在控制它的设备。</li>
+</ul>
+
+<h2>第三方服务</h2>
+<p>KadaRemote 不包含第三方统计、广告或崩溃上报工具。如果你用 Tailscale 跨网络连接，网络由 Tailscale 提供，受 <a href="https://tailscale.com/privacy-policy">Tailscale 的隐私政策</a>约束；经它中转时，内容仍然是加密的。如果你在系统设置里同意了与开发者共享分析数据，Apple 可能会提供匿名的崩溃报告。</p>
+
+<h2>儿童</h2>
+<p>KadaRemote 不专门面向 13 岁以下的儿童，也不收集任何人的个人信息。</p>
+
+<h2>政策变更</h2>
+<p>如果这份政策有变化，会更新在这个页面上，并修改上面的生效日期。</p>
+
+<h2>联系方式</h2>
+<p>对隐私有任何问题，请写信到 <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a>。</p>
+
+<hr>
+
+<section lang="en">
+<h1>KadaRemote Privacy Policy</h1>
+<p class="meta">Effective date: December 25, 2026</p>
+<p><strong>KadaRemote does not collect any data.</strong> There is no account, no advertising, no analytics or crash-reporting SDK, and the developer runs no server. Screen, sound, input, clipboard, files and terminal content travel directly between your device and the computer you control, end-to-end encrypted.</p>
+<ul>
+  <li><strong>Where data goes:</strong> only to computers you add yourself, over your local network or your own Tailscale network. The login password you type to open a terminal is sent over the encrypted connection to that computer to be checked, and is not stored on either side.</li>
+  <li><strong>Stored on your device:</strong> the computers you added (name, address, public key, last desktop thumbnail, settings), this device's identity key, and files you download. Removing a computer in the app deletes its record and thumbnail.</li>
+  <li><strong>Clipboard:</strong> synced between the two devices while "Sync clipboard" is on; you can turn it off.</li>
+  <li><strong>Permissions:</strong> Local Network to find and reach your computers; Camera only to scan the pairing QR code, on the device; Accessibility (Mac, optional) to send system shortcuts to the other computer, or on a controlled Mac to carry out input; Screen Recording only on the Mac being controlled.</li>
+  <li><strong>Third parties:</strong> none in the app. If you connect through Tailscale, its <a href="https://tailscale.com/privacy-policy">privacy policy</a> applies to that network.</li>
+  <li><strong>Children:</strong> the app is not directed at children under 13 and collects no personal information from anyone.</li>
+  <li><strong>Contact:</strong> <a href="mailto:xingyiliao@icloud.com">xingyiliao@icloud.com</a></li>
+</ul>
+</section>
+
+<footer>© 2026 Xingyi Liao</footer>
+</main>
+</body>
+</html>
